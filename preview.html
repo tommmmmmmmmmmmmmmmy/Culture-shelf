@@ -12,6 +12,9 @@
 </style>
 </head>
 <body>
-<iframe class="phone" id="phone" src="./index.html?v=3" title="Culture Shelf 모바일 미리보기"></iframe>
+<iframe class="phone" id="phone" title="Culture Shelf 모바일 미리보기"></iframe>
+<script>
+  document.getElementById('phone').src = './index.html?v=' + Date.now();
+</script>
 </body>
 </html>
