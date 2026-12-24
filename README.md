@@ -2,7 +2,7 @@
 
 책·영화·드라마·전시·공연을 카테고리별로 꽂아 두는 문화생활 기록 웹앱입니다.
 
-- **사이트**: https://tommmmmmmmmmmmmmmmy.github.io/culture-shelf/
+- **사이트**: https://tommmmmmmmmmmmmmmmy.github.io/Culture-shelf/ (GitHub 저장소 이름이 `Culture-shelf`라서 주소의 경로도 대문자 C를 씁니다)
 - **형태**: GitHub Pages 공개 사이트 · PWA (아이폰 홈 화면에 추가하면 앱처럼 전체 화면으로 열림)
 - **저장**: 로그인 없이 브라우저 `localStorage`에 바로 저장 (백업 JSON 내보내기 / 불러오기 / 전체 초기화 지원)
 
