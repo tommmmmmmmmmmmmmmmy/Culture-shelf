@@ -322,8 +322,8 @@
   }
   .t-thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .t-thumb.slate-mini{
-    background:linear-gradient(160deg,#27272A,#111113);color:#A1A1AA;
-    font-size:8.5px;font-weight:700;letter-spacing:.08em;
+    background:linear-gradient(160deg,#27272A,#111113);color:#fff;
+    font-size:15px;letter-spacing:0;
   }
   .t-title-wrap{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
   .t-title{font-size:13.5px;font-weight:650;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1221,7 +1221,7 @@
     if (item.creator) bits.push(item.creator);
     const vol = volumeText(item, cat);
     if (vol) bits.push(vol);
-    if (!vol && item.date) bits.push(fmtShort(item.date));
+    if (item.date && (!item.creator || !vol)) bits.push(fmtShort(item.date));
     if (!bits.length && item.date) bits.push(fmtShort(item.date));
     return bits.join(' · ');
   }
@@ -1651,7 +1651,7 @@
         : '<span class="t-cat"><i style="background:' + esc(cat.color) + '"></i>' + esc(cat.name) + '</span>';
       const thumb = it.cover
         ? '<span class="t-thumb"><img src="' + it.cover + '" alt=""></span>'
-        : '<span class="t-thumb slate-mini">' + esc(String(cat.en || cat.name || '').slice(0, 5).toUpperCase()) + '</span>';
+        : '<span class="t-thumb slate-mini">' + esc(cat.emoji) + '</span>';
       const mobileMeta = [it.creator, vol, fmtShort(it.date)].filter(Boolean).join(' · ');
       return '<button type="button" class="t-row" data-open="' + esc(it.id) + '">' +
         '<span class="t-title-cell">' + thumb +
@@ -1673,7 +1673,7 @@
 
   function renderMain() {
     const items = filteredItems();
-    const isFiltered = ui.category !== 'all' || ui.year !== 'all' || !!ui.query.trim();
+    const isFiltered = ui.year !== 'all' || !!ui.query.trim();
     const resultLine = isFiltered ? '<p class="result-line">조건에 맞는 기록 <strong>' + items.length + '</strong>개</p>' : '';
     mainEl.innerHTML = resultLine + (ui.view === 'grid' ? renderGrid(items) : renderList(items));
   }
