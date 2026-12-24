@@ -1,1672 +1,741 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Culture Shelf — 문화 기록 선반</title>
-<meta name="description" content="책·영화·드라마·전시·공연·여행을 카테고리별로 모아 두는 문화생활 기록장">
-<meta name="theme-color" content="#FAF8F4">
+<title>Culture Index — 나의 컬처 아카이브</title>
+<meta name="description" content="책·영화·드라마·전시·공연·여행을 카테고리별 언어로 기록하는 모던 컬처 아카이브">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="문화 선반">
-<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Culture Index">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root {
-  color-scheme: light;
-  --ground: #FAF8F4;
-  --paper: #FFFFFF;
-  --paper-warm: #F6F2EA;
-  --tint: #F1EDE5;
-  --ink: #1C1B19;
-  --ink-2: #3A3732;
-  --muted: #7A756D;
-  --faint: #A8A196;
-  --hair: #E8E3DA;
-  --hair-2: #D9D3C7;
-  --danger: #A44A42;
-  --ok: #5F7A66;
-  --info: #4A7A86;
-  --warn: #A87849;
-  --gold: #A8874E;
-  --serif: "Hahmlet", "Nanum Myeongjo", Georgia, "Times New Roman", serif;
-  --sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-  --shadow-sheet: 0 -18px 50px rgb(28 27 25 / .16);
-  --ease: cubic-bezier(.2, .7, .3, 1);
-  --chevron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%237A756D' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-}
-
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-[hidden] { display: none !important; }
-
-html { background: var(--ground); }
-html, body { margin: 0; padding: 0; }
-
-body {
-  background: var(--ground);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.5;
-  font-variant-numeric: tabular-nums;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-  min-height: 100vh;
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
-  padding-bottom: calc(88px + env(safe-area-inset-bottom));
-}
-body.lock { overflow: hidden; }
-
-button { font-family: inherit; color: inherit; }
-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 1.5px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.wrap {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: calc(16px + env(safe-area-inset-top)) 18px 20px;
-}
-
-/* ===================== Header ===================== */
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 2px 0 14px;
-}
-.brand { min-width: 0; }
-.title {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: .005em;
-  line-height: 1.15;
-  color: var(--ink);
-}
-.summary {
-  margin: 4px 0 0;
-  font-size: 11px;
-  letter-spacing: .01em;
-  color: var(--muted);
-}
-.head-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-.icon-btn {
-  appearance: none;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid var(--hair);
-  background: var(--paper);
-  color: var(--ink-2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease);
-}
-.icon-btn svg { width: 16px; height: 16px; display: block; }
-.icon-btn:active { transform: scale(.95); background: var(--tint); }
-@media (hover: hover) { .icon-btn:hover { border-color: var(--hair-2); } }
-
-/* ===================== Notice chip ===================== */
-.notice {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: -2px 0 12px;
-  padding: 5px 6px 5px 11px;
-  border: 1px solid var(--hair);
-  border-radius: 8px;
-  background: var(--paper-warm);
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.4;
-}
-.notice span {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.notice strong { color: var(--ink-2); font-weight: 600; }
-.notice button {
-  flex: 0 0 auto;
-  appearance: none;
-  border: none;
-  background: transparent;
-  padding: 4px 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink);
-  cursor: pointer;
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: var(--hair-2);
-  text-underline-offset: 3px;
-}
-
-/* ===================== Controls ===================== */
-.controls {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.control-row { display: flex; align-items: center; gap: 6px; }
-.search-wrap { position: relative; flex: 1 1 auto; min-width: 0; }
-.search-ico {
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
-  color: var(--faint);
-  display: flex;
-  pointer-events: none;
-}
-.search-ico svg { width: 14px; height: 14px; display: block; }
-.search-input {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  height: 36px;
-  border-radius: 8px;
-  border: 1px solid var(--hair);
-  background: var(--paper);
-  padding: 0 30px 0 30px;
-  font: inherit;
-  font-size: 16px;
-  line-height: 1;
-  color: var(--ink);
-  outline: none;
-  transition: border-color .15s var(--ease);
-}
-.search-input::placeholder { color: var(--faint); font-size: 12.5px; }
-.search-input:focus { border-color: var(--hair-2); }
-.search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
-.search-clear {
-  position: absolute;
-  right: 4px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
-  border: none;
-  background: transparent;
-  color: var(--faint);
-  font-size: 11px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-.year-select {
-  appearance: none;
-  -webkit-appearance: none;
-  flex: 0 0 auto;
-  height: 36px;
-  max-width: 92px;
-  border: 1px solid var(--hair);
-  border-radius: 8px;
-  background-color: var(--paper);
-  background-image: var(--chevron);
-  background-repeat: no-repeat;
-  background-position: right 8px center;
-  background-size: 9px;
-  padding: 0 22px 0 9px;
-  font: inherit;
-  font-size: 12px;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-.view-toggle {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 36px;
-  padding: 2px;
-  border: 1px solid var(--hair);
-  border-radius: 8px;
-  background: var(--paper);
-}
-.vt-btn {
-  appearance: none;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--faint);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background .15s var(--ease), color .15s var(--ease);
-}
-.vt-btn svg { width: 15px; height: 15px; display: block; }
-.vt-btn.active { background: var(--ink); color: #FAF8F4; }
-
-.chips {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 -4px;
-  padding: 0 4px;
-}
-.chips::-webkit-scrollbar { display: none; }
-.chip {
-  appearance: none;
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 10px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  font-size: 12.5px;
-  color: var(--muted);
-  letter-spacing: -.01em;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background .15s var(--ease), color .15s var(--ease);
-}
-.chip .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--c);
-  flex: 0 0 auto;
-}
-.chip-n { font-size: 10.5px; color: var(--faint); font-weight: 500; margin-left: 1px; }
-.chip.active { background: var(--ink); color: #FAF8F4; font-weight: 600; }
-.chip.active .chip-n { color: rgb(250 248 244 / .62); }
-
-/* ===================== Main ===================== */
-.result-line { margin: 0 0 14px; font-size: 11.5px; color: var(--muted); letter-spacing: .01em; }
-.result-line strong { color: var(--ink); font-weight: 600; }
-
-.shelf-unit { margin-bottom: 28px; }
-.shelf-unit:last-child { margin-bottom: 8px; }
-.shelf-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.shelf-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: 0 0 auto; margin-left: 1px; }
-.shelf-name {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  line-height: 1.2;
-  color: var(--ink);
-}
-.shelf-count { font-size: 11px; color: var(--faint); margin-top: 1px; }
-.shelf-rule { flex: 1 1 auto; min-width: 8px; height: 1px; background: var(--hair); margin: 0 4px; }
-.sec-more {
-  flex: 0 0 auto;
-  appearance: none;
-  border: none;
-  background: none;
-  padding: 6px 2px;
-  font-size: 11px;
-  letter-spacing: .02em;
-  color: var(--muted);
-  cursor: pointer;
-  white-space: nowrap;
-}
-.sec-add {
-  flex: 0 0 auto;
-  appearance: none;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid var(--hair-2);
-  background: var(--paper);
-  color: var(--ink-2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform .12s var(--ease), background .15s var(--ease);
-}
-.sec-add svg { width: 12px; height: 12px; display: block; }
-.sec-add:active { transform: scale(.94); background: var(--tint); }
-
-/* ===================== Spine (책) ===================== */
-.shelf-books {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  min-height: 206px;
-  padding: 6px 2px 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.shelf-books::-webkit-scrollbar { display: none; }
-.spine {
-  position: relative;
-  flex: 0 0 auto;
-  width: var(--w);
-  height: 198px;
-  padding: 0;
-  border: none;
-  border-radius: 2px 2px 1px 1px;
-  cursor: pointer;
-  background:
-    linear-gradient(90deg, rgb(255 255 255 / .5) 0%, rgb(255 255 255 / 0) 16%, rgb(0 0 0 / .04) 80%, rgb(0 0 0 / .12) 100%),
-    linear-gradient(180deg, #F1ECE1 0%, #EAE3D4 55%, #E2D9C7 100%);
-  box-shadow: 0 1px 0 rgb(255 255 255 / .65) inset, 0 6px 10px -6px rgb(52 40 24 / .38), 0 2px 3px rgb(52 40 24 / .12);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
-  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
-}
-@media (hover: hover) {
-  .spine:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 20px -10px rgb(52 40 24 / .42), 0 2px 3px rgb(52 40 24 / .12);
+  :root{
+    --bg:#FFFFFF;
+    --bg-sub:#F4F4F5;
+    --bg-hover:#FAFAFA;
+    --border:#E4E4E7;
+    --border-strong:#D4D4D8;
+    --text:#09090B;
+    --text-2:#52525B;
+    --text-3:#A1A1AA;
+    --accent:#18181B;
+    --accent-hover:#27272A;
+    --danger:#B91C1C;
+    --shadow-sm:0 1px 2px rgb(9 9 11 / .04);
+    --shadow-md:0 18px 48px -16px rgb(9 9 11 / .28), 0 2px 8px rgb(9 9 11 / .06);
+    --font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Apple SD Gothic Neo", sans-serif;
   }
-}
-.spine:active { transform: translateY(-2px); }
-.spine-head {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  flex: 0 0 auto;
-  padding: 10px 0 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-}
-.spine-month { font-size: 8.5px; letter-spacing: .04em; color: var(--muted); font-weight: 500; white-space: nowrap; }
-.spine-status { font-size: 7.5px; line-height: 1; color: var(--stc, var(--muted)); }
-.spine-rule { position: relative; z-index: 1; width: 100%; height: 3px; flex: 0 0 auto; background: var(--c); }
-.spine-title {
-  position: relative;
-  z-index: 1;
-  flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-family: var(--serif);
-  font-weight: 500;
-  color: #2B2823;
-  letter-spacing: .1em;
-  line-height: 1;
-  padding: 8px 0;
-  max-height: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.spine-foot {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  flex: 0 0 auto;
-  height: 30px;
-  background: var(--c);
-  color: #FBF8F1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.spine-score { font-size: 8.5px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
-.spine.has-cover { background: #2B2823; }
-.spine-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .92; }
-.spine.has-cover::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgb(0 0 0 / .2), rgb(0 0 0 / 0) 30%, rgb(0 0 0 / .24));
-  pointer-events: none;
-}
-.spine.has-cover .spine-month { color: #FAF7F0; }
-.spine.has-cover .spine-title { color: #FAF7F0; text-shadow: 0 1px 4px rgb(0 0 0 / .6); }
-.shelf-line { position: relative; height: 1px; margin-top: 0; background: var(--hair-2); }
-.shelf-line::after {
-  content: '';
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  top: 1px;
-  height: 9px;
-  background: linear-gradient(180deg, rgb(60 48 30 / .14), rgb(60 48 30 / 0));
-  pointer-events: none;
-}
-
-/* ===================== Poster (영화) ===================== */
-.poster-row {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding: 2px 2px 6px;
-  scrollbar-width: none;
-  scroll-snap-type: x proximity;
-}
-.poster-row::-webkit-scrollbar { display: none; }
-.poster-row .poster-card { flex: 0 0 148px; width: 148px; scroll-snap-align: start; }
-.poster-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 12px;
-  padding-top: 2px;
-}
-.poster-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0;
-  border: none;
-  background: none;
-  text-align: left;
-  cursor: pointer;
-  min-width: 0;
-}
-.poster-art {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  border-radius: 3px;
-  overflow: hidden;
-  background: var(--p2, #2A2724);
-  box-shadow: 0 1px 2px rgb(28 27 25 / .14), 0 8px 18px -10px rgb(28 27 25 / .38);
-  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
-}
-@media (hover: hover) {
-  .poster-card:hover .poster-art {
-    transform: translateY(-3px);
-    box-shadow: 0 2px 4px rgb(28 27 25 / .14), 0 14px 24px -12px rgb(28 27 25 / .42);
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font);
+    font-size:15px;
+    line-height:1.45;
+    letter-spacing:-0.02em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
   }
-}
-.poster-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.poster-fallback {
-  position: absolute;
-  inset: 0;
-  padding: 10px 9px 9px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #F3EDE1;
-  background: linear-gradient(168deg, var(--p1, #4A453D) 0%, var(--p2, #24211E) 100%);
-}
-.poster-fallback::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(130% 80% at 50% 0%, rgb(255 255 255 / .08), transparent 62%);
-  pointer-events: none;
-}
-.poster-top {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 6.5px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  opacity: .72;
-  white-space: nowrap;
-}
-.poster-center {
-  position: relative;
-  z-index: 1;
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 7px;
-  padding: 6px 2px;
-  min-height: 0;
-}
-.poster-art-title {
-  font-family: var(--serif);
-  font-weight: 700;
-  line-height: 1.34;
-  letter-spacing: -.005em;
-  color: #F6F1E6;
-}
-.poster-art-title.sz-xl { font-size: 19px; }
-.poster-art-title.sz-lg { font-size: 16px; }
-.poster-art-title.sz-md { font-size: 13.5px; }
-.poster-art-title.sz-sm { font-size: 11.5px; line-height: 1.4; }
-.poster-director {
-  font-size: 8px;
-  letter-spacing: .08em;
-  line-height: 1.4;
-  opacity: .78;
-}
-.poster-bottom {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 6px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  opacity: .6;
-  border-top: 1px solid rgb(243 237 225 / .2);
-  padding-top: 6px;
-  white-space: nowrap;
-}
-.poster-foot { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.poster-title {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  line-height: 1.35;
-  color: var(--ink);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.poster-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  font-size: 10.5px;
-  color: var(--muted);
-  letter-spacing: .01em;
-  line-height: 1.45;
-}
-.poster-meta > span + span::before { content: '·'; margin: 0 5px; color: var(--faint); }
-.poster-meta .st-done, .poster-meta .st-doing, .poster-meta .st-wish { color: var(--stc); font-weight: 600; }
-.poster-star { color: var(--ink-2); font-weight: 600; }
+  body.lock{overflow:hidden}
+  button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
+  button{-webkit-tap-highlight-color:transparent}
+  img{max-width:100%}
 
-/* ===================== Boxset (드라마) ===================== */
-.box-row {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding: 2px 2px 6px;
-  scrollbar-width: none;
-  scroll-snap-type: x proximity;
-}
-.box-row::-webkit-scrollbar { display: none; }
-.box-row .box-card { flex: 0 0 232px; width: 232px; scroll-snap-align: start; }
-.box-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-.box-card {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  padding: 0;
-  border: none;
-  background: none;
-  text-align: left;
-  cursor: pointer;
-  min-width: 0;
-}
-.box-screen {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 4px;
-  overflow: hidden;
-  background: linear-gradient(160deg, var(--b1, #4A453D) 0%, var(--b2, #24211E) 100%);
-  box-shadow: 0 1px 2px rgb(28 27 25 / .14), 0 8px 18px -10px rgb(28 27 25 / .32);
-}
-.box-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.box-fallback {
-  position: absolute;
-  inset: 0;
-  display: block;
-  color: #F3EDE1;
-  background: radial-gradient(120% 90% at 100% 100%, rgb(255 255 255 / .08), transparent 62%);
-}
-.box-fallback::before {
-  content: '';
-  position: absolute;
-  right: -26px;
-  bottom: -44px;
-  width: 136px;
-  height: 136px;
-  border-radius: 50%;
-  border: 1px solid rgb(243 237 225 / .14);
-}
-.box-fallback::after {
-  content: '';
-  position: absolute;
-  right: 12px;
-  bottom: 6px;
-  width: 74px;
-  height: 74px;
-  border-radius: 50%;
-  border: 1px solid rgb(243 237 225 / .1);
-}
-.box-kicker {
-  position: absolute;
-  left: 11px;
-  top: 11px;
-  font-size: 6.5px;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  opacity: .68;
-}
-.box-ep {
-  position: absolute;
-  top: 9px;
-  right: 10px;
-  padding: 2px 6px;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / .24);
-  background: rgb(20 19 17 / .34);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  color: #F6F1E7;
-  white-space: nowrap;
-}
-.box-info { display: flex; flex-direction: column; gap: 4px; padding: 0 1px; min-width: 0; }
-.box-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.box-title {
-  min-width: 0;
-  font-family: var(--serif);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  line-height: 1.3;
-  color: var(--ink);
-}
-.box-score { flex: 0 0 auto; font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
-.box-sub { font-size: 11px; color: var(--muted); letter-spacing: .01em; }
-.box-progress { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
-.box-bar { flex: 1 1 auto; height: 2px; border-radius: 2px; background: var(--hair); overflow: hidden; }
-.box-fill { display: block; height: 100%; border-radius: 2px; background: var(--c); }
-.box-pct { flex: 0 0 auto; font-size: 10px; color: var(--muted); letter-spacing: .02em; }
-
-/* ===================== Frame (전시) ===================== */
-.frame-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 12px;
-  padding-top: 2px;
-}
-.frame-card {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  padding: 0;
-  border: none;
-  background: none;
-  text-align: left;
-  cursor: pointer;
-  min-width: 0;
-}
-.frame-box {
-  display: block;
-  padding: 9px;
-  border: 1px solid var(--hair);
-  border-radius: 2px;
-  background: var(--paper);
-  box-shadow: 0 1px 2px rgb(28 27 25 / .05), 0 10px 20px -14px rgb(28 27 25 / .28);
-  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
-}
-@media (hover: hover) {
-  .frame-card:hover .frame-box {
-    transform: translateY(-2px);
-    box-shadow: 0 2px 4px rgb(28 27 25 / .07), 0 14px 24px -14px rgb(28 27 25 / .34);
+  /* ============ GNB ============ */
+  .gnb{
+    position:sticky;top:0;z-index:40;
+    background:rgba(255,255,255,.84);
+    -webkit-backdrop-filter:saturate(1.8) blur(16px);
+    backdrop-filter:saturate(1.8) blur(16px);
+    border-bottom:1px solid var(--border);
   }
-}
-.frame-mat {
-  display: block;
-  padding: 13px 13px 15px;
-  border: 1px solid #F0ECE3;
-  background: #FCFBF7;
-}
-.frame-art {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  aspect-ratio: 4 / 4.6;
-  overflow: hidden;
-  background: var(--mat, #F3EFE7);
-}
-.frame-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.frame-monogram { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.frame-mono-circle {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--serif);
-  font-size: 14px;
-  font-weight: 500;
-  opacity: .82;
-}
-.frame-mono-label { font-size: 6.5px; letter-spacing: .24em; text-transform: uppercase; opacity: .6; }
-.frame-caption { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; min-width: 0; }
-.frame-title {
-  font-family: var(--serif);
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -.01em;
-  color: var(--ink);
-}
-.frame-meta { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
-.frame-status { font-size: 10.5px; color: var(--stc, var(--muted)); font-weight: 500; letter-spacing: .01em; }
+  .gnb-inner{
+    max-width:1120px;margin:0 auto;padding:0 24px;
+    height:60px;display:flex;align-items:center;gap:20px;
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:9px;
+    text-decoration:none;color:var(--text);flex:none;
+    font-size:14px;font-weight:800;letter-spacing:.08em;white-space:nowrap;
+  }
+  .brand-mark{
+    width:24px;height:24px;border-radius:7px;background:var(--accent);
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  .brand-mark svg{width:12px;height:12px;display:block}
+  .tabs{
+    position:relative;flex:1;min-width:0;
+    display:flex;align-items:center;justify-content:center;gap:2px;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;height:34px;padding:0 12px;border:0;border-radius:8px;
+    background:transparent;color:var(--text-2);
+    font-size:13.5px;font-weight:550;white-space:nowrap;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;
+    transition:background .15s, color .15s;
+  }
+  .tab:hover{background:var(--bg-sub);color:var(--text)}
+  .tab.active{background:var(--accent);color:#fff;font-weight:650}
+  .tab .tab-n{font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.5}
+  .tab.active .tab-n{opacity:.62}
+  .gnb-actions{display:flex;align-items:center;gap:8px;flex:none}
+  .btn-new{
+    height:34px;padding:0 13px 0 10px;border:0;border-radius:9px;
+    background:var(--accent);color:#fff;font-size:13px;font-weight:650;
+    display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;
+    transition:background .15s;
+  }
+  .btn-new:hover{background:var(--accent-hover)}
+  .btn-new svg{width:15px;height:15px}
+  .icon-btn{
+    width:34px;height:34px;border-radius:9px;border:1px solid var(--border);
+    background:#fff;color:var(--text-2);cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .icon-btn:hover{background:var(--bg-sub);color:var(--text);border-color:var(--border-strong)}
+  .icon-btn svg{width:17px;height:17px}
 
-/* ===================== Ticket (공연) ===================== */
-.ticket-list { display: flex; flex-direction: column; gap: 10px; }
-.ticket {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  padding: 0;
-  border: 1px solid var(--hair);
-  border-radius: 8px;
-  background: var(--paper);
-  text-align: left;
-  cursor: pointer;
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgb(28 27 25 / .04);
-}
-.ticket::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
-.ticket-main {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 13px 12px 13px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.ticket-kicker { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.ticket-title {
-  font-family: var(--serif);
-  font-size: 15.5px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  line-height: 1.3;
-  color: var(--ink);
-}
-.ticket-sub { font-size: 11px; color: var(--muted); }
-.ticket-stub {
-  position: relative;
-  flex: 0 0 auto;
-  min-width: 78px;
-  padding: 12px 12px 12px 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
-  border-left: 1px dashed var(--hair-2);
-}
-.ticket-stub::before, .ticket-stub::after {
-  content: '';
-  position: absolute;
-  left: -5px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ground);
-  border: 1px solid var(--hair);
-}
-.ticket-stub::before { top: -5px; }
-.ticket-stub::after { bottom: -5px; }
-.ticket-score { font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
-.ticket-score.none { color: var(--faint); font-weight: 400; }
-.ticket-status { font-size: 10px; font-weight: 600; letter-spacing: .02em; color: var(--stc); white-space: nowrap; }
+  /* ============ Layout ============ */
+  .main{max-width:1120px;margin:0 auto;padding:26px 24px 88px}
 
-/* ===================== Postcard (여행) ===================== */
-.postcard-list { display: flex; flex-direction: column; gap: 12px; }
-.postcard {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  padding: 0;
-  border: 1px solid var(--hair-2);
-  border-radius: 8px;
-  overflow: hidden;
-  background: linear-gradient(150deg, #FFFEFB 0%, #FBF8F1 100%);
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgb(28 27 25 / .05), 0 10px 20px -16px rgb(28 27 25 / .3);
-}
-.postcard-main {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 14px 14px 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.postcard-kicker {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 9.5px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.postcard-kicker .pc-tag { color: var(--cd, var(--muted)); font-weight: 600; }
-.postcard-city {
-  font-family: var(--serif);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  line-height: 1.25;
-  color: var(--ink);
-}
-.postcard-line { font-size: 11px; color: var(--muted); }
-.postcard-memo {
-  margin-top: 2px;
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--ink-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.postcard-side {
-  flex: 0 0 auto;
-  width: 94px;
-  padding: 12px 12px 12px 10px;
-  border-left: 1px solid var(--hair);
-  background: radial-gradient(120% 90% at 100% 0%, var(--pcwash, transparent), transparent 72%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.postcard-stamp {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  border: 1px dashed var(--cd2, var(--hair-2));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  color: var(--cd, var(--muted));
-  transform: rotate(-7deg);
-}
-.postcard-stamp b { font-family: var(--serif); font-size: 13px; font-weight: 700; line-height: 1.1; }
-.postcard-stamp small { font-size: 6px; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
-.postcard-stamp.has-img {
-  padding: 0;
-  border: 1px solid var(--hair-2);
-  transform: none;
-  overflow: hidden;
-  background: var(--tint);
-}
-.postcard-stamp.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.postcard-status {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  padding: 3px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--hair-2);
-  background: rgb(255 255 255 / .72);
-  color: var(--stc, var(--muted));
-  white-space: nowrap;
-}
+  .notice{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--bg-sub);border-radius:10px;padding:9px 14px;
+    font-size:12.5px;color:var(--text-2);margin-bottom:16px;
+  }
+  .notice strong{color:var(--text);font-weight:650}
+  .notice button{
+    flex:none;border:1px solid var(--border);background:#fff;border-radius:7px;
+    padding:5px 10px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;
+  }
+  .notice button:hover{background:var(--bg-sub)}
 
-/* status colour tokens */
-.st-done { --stc: var(--ok); }
-.st-doing { --stc: var(--info); }
-.st-wish { --stc: var(--warn); }
+  /* ============ Stats ============ */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    border:1px solid var(--border);border-radius:16px;background:#fff;
+    box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:20px;
+  }
+  .stat{padding:18px 20px;min-width:0;border-left:1px solid var(--border)}
+  .stat:first-child{border-left:0}
+  .stat-label{
+    display:block;font-size:11.5px;font-weight:650;color:var(--text-3);
+    letter-spacing:.02em;margin-bottom:9px;
+  }
+  .stat-value{
+    display:flex;align-items:baseline;gap:4px;
+    font-size:28px;font-weight:760;letter-spacing:-.04em;line-height:1;
+    color:var(--text);font-variant-numeric:tabular-nums;
+  }
+  .stat-value small{font-size:12.5px;font-weight:600;color:var(--text-3);letter-spacing:0}
+  .stat-sub{display:block;margin-top:8px;font-size:11.5px;color:var(--text-3)}
+  .stat-dist{padding-bottom:14px}
+  .dist-bar{
+    display:flex;gap:2px;height:8px;border-radius:999px;overflow:hidden;
+    background:var(--bg-sub);margin:2px 0 10px;
+  }
+  .dist-seg{display:block;height:100%;border-radius:2px;min-width:3px}
+  .dist-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--text-2)}
+  .dist-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .dist-legend i{width:6px;height:6px;border-radius:2px;display:inline-block;flex:none}
+  .dist-legend b{font-weight:650;color:var(--text);font-variant-numeric:tabular-nums}
 
-/* ===================== Empty ===================== */
-.empty { padding: 46px 12px 36px; text-align: center; color: var(--muted); }
-.empty::before { content: ''; display: block; width: 28px; height: 1px; margin: 0 auto 18px; background: var(--hair-2); }
-.empty-title { margin: 0; font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--ink-2); }
-.empty-sub { margin: 6px 0 18px; font-size: 12.5px; line-height: 1.6; }
-.empty-btn { height: 40px; padding: 0 16px; display: inline-flex; align-items: center; gap: 5px; }
-.empty-btn svg { width: 13px; height: 13px; }
+  /* ============ Toolbar ============ */
+  .toolbar{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+  .search{position:relative;flex:1;min-width:0}
+  .search-ico{
+    position:absolute;left:11px;top:50%;transform:translateY(-50%);
+    width:15px;height:15px;color:var(--text-3);pointer-events:none;
+  }
+  .search-input{
+    width:100%;height:38px;border:1px solid var(--border);border-radius:10px;
+    background:#fff;padding:0 34px;font-size:13.5px;color:var(--text);outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .search-input::placeholder{color:var(--text-3)}
+  .search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgb(24 24 27 / .07)}
+  .search-clear{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border-radius:6px;border:0;background:var(--bg-sub);
+    color:var(--text-2);font-size:11px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .year-select{
+    height:38px;border:1px solid var(--border);border-radius:10px;background:#fff;
+    padding:0 30px 0 12px;font-size:13px;font-weight:550;color:var(--text);
+    appearance:none;-webkit-appearance:none;cursor:pointer;outline:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2352525B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;
+  }
+  .year-select:focus{border-color:var(--accent)}
+  .view-toggle{
+    display:flex;gap:2px;height:38px;padding:3px;border-radius:10px;
+    background:var(--bg-sub);flex:none;
+  }
+  .vt-btn{
+    width:32px;border:0;border-radius:7px;background:transparent;color:var(--text-3);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+  }
+  .vt-btn svg{width:15px;height:15px}
+  .vt-btn:hover{color:var(--text-2)}
+  .vt-btn.active{background:#fff;color:var(--text);box-shadow:0 1px 2px rgb(9 9 11 / .1)}
 
-/* ===================== Archive hero ===================== */
-.archive-hero {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 2px 0 14px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--hair);
-}
-.archive-text { min-width: 0; }
-.archive-kicker {
-  margin: 0 0 5px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 10px;
-  letter-spacing: .1em;
-  color: var(--muted);
-}
-.archive-kicker::before { content: ''; width: 14px; height: 1px; background: var(--c); flex: 0 0 auto; }
-.archive-name {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -.015em;
-  line-height: 1.15;
-  color: var(--ink);
-}
-.archive-meta { margin: 5px 0 0; font-size: 11.5px; color: var(--muted); }
-.archive-add {
-  flex: 0 0 auto;
-  appearance: none;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--hair-2);
-  background: var(--paper);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-2);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.archive-add svg { width: 11px; height: 11px; }
+  /* ============ Category head ============ */
+  .cat-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+    margin:2px 0 20px;
+  }
+  .cat-head-text{min-width:0}
+  .cat-kicker{
+    display:flex;align-items:center;gap:6px;margin:0 0 7px;
+    font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--text-3);
+    text-transform:uppercase;
+  }
+  .cat-kicker i{width:7px;height:7px;border-radius:999px;display:inline-block;flex:none}
+  .cat-title{
+    margin:0;font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.12;
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;
+  }
+  .cat-title .n{font-size:13.5px;font-weight:600;color:var(--text-3);letter-spacing:-.01em}
+  .vocab{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .vocab span{
+    font-size:11.5px;font-weight:550;color:var(--text-2);
+    background:var(--bg-sub);border-radius:6px;padding:4px 8px;white-space:nowrap;
+  }
 
-/* ===================== List view ===================== */
-.list-card { border-top: 1px solid var(--hair); }
-.list-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 13px 2px;
-  border: none;
-  border-bottom: 1px solid var(--hair);
-  background: none;
-  text-align: left;
-  cursor: pointer;
-}
-.list-thumb {
-  flex: 0 0 auto;
-  width: 42px;
-  height: 42px;
-  border-radius: 5px;
-  overflow: hidden;
-  background: var(--tint);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-}
-.list-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.list-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.list-title-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.list-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-}
-.status-badge {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  color: var(--stc, var(--muted));
-  white-space: nowrap;
-}
-.status-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.list-meta {
-  display: flex;
-  align-items: center;
-  font-size: 10.5px;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.45;
-}
-.list-meta i { font-style: normal; margin: 0 5px; color: var(--faint); }
-.list-meta .cat-dot {
-  flex: 0 0 auto;
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  margin-right: 4px;
-  background: var(--c);
-}
-.list-memo {
-  font-size: 11.5px;
-  color: var(--muted);
-  line-height: 1.45;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.list-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
-.list-score { font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
-.list-vol { font-size: 10px; color: var(--faint); }
+  /* ============ Sections / grid ============ */
+  .sec{margin-bottom:36px}
+  .sec:last-child{margin-bottom:0}
+  .sec-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;
+  }
+  .sec-left{display:flex;align-items:center;gap:8px;min-width:0}
+  .sec-dot{width:8px;height:8px;border-radius:999px;flex:none}
+  .sec-name{margin:0;font-size:16px;font-weight:750;letter-spacing:-.03em;white-space:nowrap}
+  .sec-count{font-size:12.5px;font-weight:600;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .sec-actions{display:flex;align-items:center;gap:2px;flex:none}
+  .sec-btn{
+    border:0;background:transparent;border-radius:7px;padding:6px 8px;
+    font-size:12.5px;font-weight:600;color:var(--text-2);cursor:pointer;
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  }
+  .sec-btn svg{width:13px;height:13px}
+  .sec-btn:hover{background:var(--bg-sub);color:var(--text)}
 
-/* ===================== FAB ===================== */
-.fab {
-  position: fixed;
-  right: 18px;
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  z-index: 30;
-  width: 50px;
-  height: 50px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: var(--ink);
-  color: #FAF8F4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 20px rgb(28 27 25 / .26), 0 1px 2px rgb(28 27 25 / .2);
-  opacity: .94;
-  cursor: pointer;
-  transition: transform .15s var(--ease), opacity .15s var(--ease);
-}
-.fab svg { width: 18px; height: 18px; display: block; }
-.fab:active { transform: scale(.94); opacity: 1; }
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .card{
+    display:flex;flex-direction:column;align-items:stretch;text-align:left;
+    padding:0;border:1px solid var(--border);border-radius:12px;background:#fff;
+    overflow:hidden;cursor:pointer;font:inherit;color:inherit;
+    box-shadow:0 1px 2px rgb(9 9 11 / .03);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover{
+    transform:translateY(-2px);border-color:var(--border-strong);
+    box-shadow:0 14px 30px -16px rgb(9 9 11 / .3), 0 2px 6px rgb(9 9 11 / .05);
+  }
+  .card:active{transform:scale(.985)}
+  .card-cover{display:block;position:relative;aspect-ratio:4/5;background:var(--bg-sub);overflow:hidden}
+  .card-cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .slate{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+    padding:12px 13px;color:#fff;
+    background:linear-gradient(160deg,#27272A 0%,#18181B 55%,#0E0E10 100%);
+  }
+  .slate-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .slate-label{
+    display:inline-flex;align-items:center;gap:5px;min-width:0;
+    font-size:9.5px;font-weight:700;letter-spacing:.14em;color:#A1A1AA;text-transform:uppercase;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .slate-label i{width:5px;height:5px;border-radius:999px;flex:none;display:inline-block}
+  .slate-year{flex:none;font-size:10.5px;font-weight:600;color:#71717A;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .slate-no{
+    display:block;font-size:26px;font-weight:650;letter-spacing:-.04em;line-height:1;
+    color:#52525B;font-variant-numeric:tabular-nums;
+  }
+  .card-body{display:flex;flex-direction:column;flex:1;gap:4px;padding:11px 12px 12px;min-width:0}
+  .card-title{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:14.5px;font-weight:680;letter-spacing:-.025em;line-height:1.3;color:var(--text);
+  }
+  .card-line{
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:12px;color:var(--text-2);letter-spacing:-.01em;
+  }
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:auto;padding-top:6px;
+  }
+  .status{
+    display:inline-flex;align-items:center;gap:5px;min-width:0;
+    font-size:11.5px;font-weight:600;color:var(--text-2);white-space:nowrap;letter-spacing:-.01em;
+  }
+  .status i{width:6px;height:6px;border-radius:999px;flex:none;display:inline-block;background:#18181B}
+  .status.st-wish{color:var(--text-2)}
+  .status.st-wish i{background:transparent;border:1.5px solid #A1A1AA}
+  .status.st-doing{color:#1D4ED8}
+  .status.st-doing i{background:#3B82F6}
+  .status.st-done{color:var(--text)}
+  .status.st-done i{background:#18181B}
+  .rating{
+    flex:none;font-size:12px;font-weight:650;color:var(--text);white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
 
-/* ===================== Overlay & sheet ===================== */
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  background: rgb(28 27 25 / .38);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .22s var(--ease);
-}
-.overlay.show { opacity: 1; pointer-events: auto; }
-.sheet {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 50;
-  width: 100%;
-  max-width: 640px;
-  max-height: 90vh;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  background: var(--ground);
-  border-radius: 16px 16px 0 0;
-  box-shadow: var(--shadow-sheet);
-  transform: translateY(102%);
-  visibility: hidden;
-  transition: transform .28s var(--ease), visibility 0s linear .28s;
-}
-.sheet.open { transform: translateY(0); visibility: visible; transition: transform .28s var(--ease), visibility 0s; }
-.sheet-head {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 14px 18px 12px;
-  border-bottom: 1px solid var(--hair);
-}
-.sheet-title {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  color: var(--ink);
-}
-.sheet-close {
-  appearance: none;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: var(--tint);
-  color: var(--muted);
-  font-size: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.sheet-body {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 16px 18px calc(26px + env(safe-area-inset-bottom));
-}
+  /* ============ List / table ============ */
+  .table{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm)}
+  .t-head,.t-row{
+    display:grid;
+    grid-template-columns:minmax(0,2.2fr) minmax(0,1.25fr) 118px 86px 112px 58px;
+    gap:12px;align-items:center;padding:0 16px;
+  }
+  .t-head{
+    height:38px;background:var(--bg-sub);border-bottom:1px solid var(--border);
+    font-size:11.5px;font-weight:650;color:var(--text-2);letter-spacing:.02em;
+  }
+  .t-row{
+    width:100%;padding-top:11px;padding-bottom:11px;
+    background:#fff;border:0;border-bottom:1px solid var(--border);
+    text-align:left;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;
+    transition:background .12s;
+  }
+  .t-row:last-child{border-bottom:0}
+  .t-row:hover{background:var(--bg-hover)}
+  .t-title-cell{display:flex;align-items:center;gap:10px;min-width:0}
+  .t-thumb{
+    width:38px;height:48px;border-radius:6px;overflow:hidden;flex:none;
+    background:var(--bg-sub);display:flex;align-items:center;justify-content:center;
+    font-size:15px;color:#71717A;
+  }
+  .t-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .t-thumb.slate-mini{
+    background:linear-gradient(160deg,#27272A,#111113);color:#A1A1AA;
+    font-size:8.5px;font-weight:700;letter-spacing:.08em;
+  }
+  .t-title-wrap{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .t-title{font-size:13.5px;font-weight:650;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t-sub{display:block;font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .table.single .t-sub{display:none}
+  .t-meta-mobile{display:none;font-size:11.5px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t-cell{font-size:12.5px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .t-cell.right{text-align:right;font-variant-numeric:tabular-nums}
+  .t-cat{display:inline-flex;align-items:center;gap:5px}
+  .t-cat i{width:6px;height:6px;border-radius:999px;display:inline-block;flex:none}
 
-/* ===================== Detail ===================== */
-.detail-hero { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
-.detail-cover {
-  flex: 0 0 auto;
-  width: 90px;
-  aspect-ratio: 2 / 3;
-  border-radius: 4px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  box-shadow: 0 8px 16px -10px rgb(28 27 25 / .45);
-}
-.detail-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.detail-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.detail-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  white-space: nowrap;
-}
-.badge.soft { background: var(--cbg, var(--tint)); color: var(--c, var(--ink-2)); }
-.detail-title {
-  margin: 2px 0 0;
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -.015em;
-  line-height: 1.28;
-  color: var(--ink);
-}
-.detail-creator { margin: 0; font-size: 12.5px; color: var(--muted); }
-.detail-row { display: flex; flex-wrap: wrap; align-items: center; font-size: 11.5px; color: var(--muted); }
-.detail-row i { font-style: normal; margin: 0 6px; color: var(--faint); }
-.detail-rating { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); }
-.detail-rating span { color: var(--gold); }
-.detail-rating.none { font-family: var(--sans); font-size: 11.5px; font-weight: 400; color: var(--faint); }
-.detail-section { padding: 14px 0; border-top: 1px solid var(--hair); }
-.detail-section h3 {
-  margin: 0 0 8px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.detail-memo { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); white-space: pre-wrap; }
-.quote-list { display: flex; flex-direction: column; gap: 10px; }
-.quote-item {
-  margin: 0;
-  padding: 2px 0 2px 12px;
-  border-left: 2px solid var(--c, var(--hair-2));
-  font-family: var(--serif);
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--ink-2);
-}
-.sample-note { margin: 4px 0 0; font-size: 11px; color: var(--faint); line-height: 1.5; }
-.detail-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 6px;
-  padding-top: 16px;
-  border-top: 1px solid var(--hair);
-}
+  .result-line{margin:0 0 12px;font-size:12.5px;color:var(--text-2)}
+  .result-line strong{color:var(--text);font-weight:700}
 
-/* ===================== Forms ===================== */
-.field { margin-bottom: 16px; }
-.field-label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 7px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  color: var(--ink-2);
-}
-.req { font-size: 9.5px; font-weight: 600; color: var(--muted); background: var(--tint); padding: 1px 5px; border-radius: 4px; }
-.opt { font-size: 9.5px; font-weight: 500; color: var(--faint); }
-.input, .select, .textarea {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  border: 1px solid var(--hair-2);
-  border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  font-size: 16px;
-  height: 44px;
-  padding: 0 12px;
-  outline: none;
-  transition: border-color .15s var(--ease);
-}
-.input::placeholder, .textarea::placeholder { color: var(--faint); font-size: 13px; }
-.input:focus, .select:focus, .textarea:focus { border-color: var(--ink-2); }
-.textarea { height: auto; min-height: 84px; padding: 11px 12px; line-height: 1.6; font-size: 15px; resize: vertical; }
-.select {
-  background-image: var(--chevron);
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 10px;
-  padding-right: 32px;
-}
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.inline-row { display: flex; gap: 8px; }
-.inline-row .input { flex: 1 1 auto; min-width: 0; }
-.unit-select { flex: 0 0 84px; width: 84px; }
-.hint { margin: 6px 0 0; font-size: 11px; line-height: 1.55; color: var(--faint); }
-.pick-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.pick-chip {
-  appearance: none;
-  height: 34px;
-  padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid var(--hair-2);
-  background: var(--paper);
-  font-size: 12.5px;
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-}
-.pick-chip.active { border-color: var(--ink); background: var(--ink); color: #FAF8F4; font-weight: 600; }
-.seg { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--tint); }
-.seg button {
-  appearance: none;
-  flex: 1 1 0;
-  height: 36px;
-  border: none;
-  border-radius: 7px;
-  background: transparent;
-  font-size: 12.5px;
-  color: var(--muted);
-  cursor: pointer;
-  white-space: nowrap;
-}
-.seg button.active { background: var(--paper); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgb(28 27 25 / .1); }
-.rating-row { display: flex; align-items: center; gap: 12px; }
-.range { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; height: 28px; background: transparent; cursor: pointer; --pct: 0%; }
-.range::-webkit-slider-runnable-track {
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--ink) 0 var(--pct), var(--hair) var(--pct) 100%);
-}
-.range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
-  margin-top: -8.5px;
-  border-radius: 50%;
-  border: 1.5px solid var(--ink);
-  background: var(--paper);
-  box-shadow: 0 2px 6px rgb(28 27 25 / .18);
-}
-.range::-moz-range-track { height: 3px; border-radius: 3px; background: var(--hair); }
-.range::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--ink); }
-.range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); }
-.rating-out { flex: 0 0 46px; text-align: right; font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); }
-.rating-out.none { color: var(--faint); font-weight: 400; }
-.quote-editor { display: flex; flex-direction: column; gap: 8px; }
-.quote-edit-row { display: flex; align-items: center; gap: 6px; }
-.quote-input { flex: 1 1 auto; min-width: 0; font-size: 15px; }
-.row-del {
-  flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: var(--tint);
-  color: var(--muted);
-  font-size: 11px;
-  cursor: pointer;
-}
-.ghost-btn {
-  appearance: none;
-  margin-top: 8px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1px dashed var(--hair-2);
-  background: transparent;
-  font-size: 12px;
-  color: var(--muted);
-  cursor: pointer;
-}
-.cover-pick { display: flex; align-items: flex-start; gap: 12px; }
-.cover-preview {
-  flex: 0 0 auto;
-  width: 76px;
-  aspect-ratio: 2 / 3;
-  border-radius: 5px;
-  border: 1px solid var(--hair);
-  background: var(--tint);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  color: var(--faint);
-}
-.cover-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cover-actions { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.soft-btn {
-  appearance: none;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 8px;
-  border: 1px solid var(--hair-2);
-  background: var(--paper);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-.soft-btn.small { height: 32px; padding: 0 11px; border-radius: 7px; font-size: 11.5px; }
-.soft-btn:active { background: var(--tint); }
-.key-btn {
-  appearance: none;
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 8px;
-  border: none;
-  background: var(--ink);
-  color: #FAF8F4;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-}
-.key-btn:active { opacity: .88; }
-.key-btn.danger-key { background: var(--danger); }
-.text-danger { appearance: none; border: none; background: none; padding: 8px 2px; font-size: 12px; color: var(--danger); cursor: pointer; }
-.text-btn {
-  appearance: none;
-  border: none;
-  background: none;
-  padding: 8px 4px;
-  font-size: 12px;
-  color: var(--muted);
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--hair-2);
-  text-underline-offset: 3px;
-  white-space: nowrap;
-}
-.form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid var(--hair);
-}
-.form-actions .soft-btn { height: 44px; }
-.form-actions .key-btn { flex: 1 1 auto; max-width: 220px; }
+  .empty{
+    padding:64px 16px;text-align:center;border:1px dashed var(--border-strong);
+    border-radius:16px;background:#fff;
+  }
+  .empty-title{margin:0 0 6px;font-size:15px;font-weight:700;letter-spacing:-.02em}
+  .empty-sub{margin:0 0 18px;font-size:13px;color:var(--text-2);line-height:1.6}
 
-/* ===================== Manage sheet ===================== */
-.manage-section { margin-bottom: 24px; }
-.section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.section-head.plain { margin-bottom: 4px; }
-.section-head h3 { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.cat-list { border-top: 1px solid var(--hair); }
-.cat-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--hair); }
-.cat-emoji {
-  flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-}
-.cat-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.cat-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
-.cat-meta { font-size: 10.5px; color: var(--muted); }
-.data-list { border-top: 1px solid var(--hair); }
-.data-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
-.data-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 10.5px; color: var(--muted); line-height: 1.45; }
-.data-text strong { font-size: 13px; font-weight: 600; color: var(--ink); }
-.danger-text { color: var(--danger) !important; }
-.danger-btn { color: var(--danger); border-color: rgb(164 74 66 / .35); }
-.back-btn { appearance: none; border: none; background: none; padding: 4px 0 14px; font-size: 12px; color: var(--muted); cursor: pointer; }
-.emoji-row { display: flex; flex-direction: column; gap: 8px; }
-.emoji-input { width: 72px; height: 44px; padding: 0; text-align: center; font-size: 22px; }
-.emoji-presets { display: flex; flex-wrap: wrap; gap: 4px; }
-.emoji-btn {
-  appearance: none;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: 1px solid var(--hair);
-  border-radius: 8px;
-  background: var(--paper);
-  font-size: 16px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.emoji-btn.active { border-color: var(--ink); background: var(--tint); }
-.swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.swatch {
-  appearance: none;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  box-shadow: inset 0 0 0 1px rgb(28 27 25 / .08);
-  cursor: pointer;
-}
-.swatch.active { border-color: var(--ground); box-shadow: 0 0 0 1.5px var(--ink); }
-.custom-color { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
-.custom-color input { width: 32px; height: 28px; padding: 0; border: 1px solid var(--hair-2); border-radius: 6px; background: none; cursor: pointer; }
-.layout-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.layout-pick {
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 10px 11px;
-  border: 1px solid var(--hair-2);
-  border-radius: 9px;
-  background: var(--paper);
-  text-align: left;
-  cursor: pointer;
-  min-width: 0;
-}
-.layout-pick.active { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
-.lp-ico { font-size: 15px; line-height: 1; }
-.lp-name { font-size: 12.5px; font-weight: 600; color: var(--ink); }
-.lp-desc { font-size: 10px; color: var(--muted); line-height: 1.35; }
-.cat-delete { display: block; margin: 16px auto 0; }
+  /* ============ Buttons ============ */
+  .btn{
+    height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--border);
+    background:#fff;color:var(--text);font-size:13px;font-weight:650;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s;
+  }
+  .btn:hover{background:var(--bg-sub)}
+  .btn svg{width:15px;height:15px}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+  .btn-danger-ghost{border-color:transparent;background:transparent;color:var(--danger);padding:0 10px}
+  .btn-danger-ghost:hover{background:#FEF2F2}
+  .soft-btn{
+    height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--border);
+    background:#fff;font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;white-space:nowrap;
+  }
+  .soft-btn:hover{background:var(--bg-sub)}
+  .soft-btn.danger-btn{color:var(--danger);border-color:#FECACA}
+  .soft-btn.danger-btn:hover{background:#FEF2F2}
+  .text-btn{
+    border:0;background:transparent;border-radius:7px;padding:6px 8px;
+    font-size:12.5px;font-weight:600;color:var(--text-2);cursor:pointer;white-space:nowrap;
+  }
+  .text-btn:hover{background:var(--bg-sub);color:var(--text)}
+  .ghost-btn{
+    height:34px;padding:0 12px;border-radius:9px;border:1px dashed var(--border-strong);
+    background:transparent;font-size:12.5px;font-weight:600;color:var(--text-2);cursor:pointer;
+  }
+  .ghost-btn:hover{background:var(--bg-sub);color:var(--text)}
 
-/* ===================== Dialog & toast ===================== */
-.dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background: rgb(28 27 25 / .4);
-  opacity: 0;
-  transition: opacity .18s var(--ease);
-}
-.dialog-backdrop.show { opacity: 1; }
-.dialog {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  z-index: 61;
-  width: min(320px, calc(100vw - 40px));
-  padding: 20px 18px 16px;
-  border-radius: 14px;
-  background: var(--ground);
-  box-shadow: 0 20px 50px rgb(28 27 25 / .28);
-  opacity: 0;
-  transform: translate(-50%, -46%) scale(.98);
-  transition: opacity .18s var(--ease), transform .18s var(--ease);
-}
-.dialog.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-.dialog h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
-.dialog p { margin: 0 0 18px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
-.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
-.dialog-actions .soft-btn, .dialog-actions .key-btn { height: 38px; padding: 0 14px; font-size: 12.5px; }
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(84px + env(safe-area-inset-bottom));
-  z-index: 70;
-  max-width: calc(100vw - 40px);
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: rgb(28 27 25 / .92);
-  color: #FAF8F4;
-  font-size: 12px;
-  letter-spacing: -.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 8px);
-  transition: opacity .2s var(--ease), transform .2s var(--ease);
-}
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+  /* ============ Overlay / sheets ============ */
+  .overlay{
+    position:fixed;inset:0;z-index:60;background:rgb(9 9 11 / .45);
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    opacity:0;pointer-events:none;transition:opacity .2s;
+  }
+  .overlay.show{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:50%;top:50%;z-index:70;
+    width:min(720px, calc(100vw - 32px));max-height:min(86vh, 900px);
+    transform:translate(-50%,-46%) scale(.985);
+    background:#fff;border:1px solid var(--border);border-radius:18px;
+    box-shadow:var(--shadow-md);
+    display:flex;flex-direction:column;opacity:0;pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .sheet.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .sheet-head{
+    flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 20px;border-bottom:1px solid var(--border);
+  }
+  .sheet-title{margin:0;font-size:15px;font-weight:750;letter-spacing:-.02em}
+  .sheet-close{
+    width:32px;height:32px;border-radius:8px;border:0;background:var(--bg-sub);
+    color:var(--text-2);font-size:13px;cursor:pointer;flex:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .sheet-close:hover{background:var(--border);color:var(--text)}
+  .sheet-body{padding:20px;overflow-y:auto;overscroll-behavior:contain}
 
-/* ===================== Wider screens ===================== */
-@media (min-width: 620px) {
-  .wrap { padding-left: 24px; padding-right: 24px; }
-  .poster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .frame-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .layout-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+  /* ============ Detail ============ */
+  .detail-top{display:flex;gap:18px;margin-bottom:4px}
+  .detail-cover{
+    width:132px;flex:none;aspect-ratio:4/5;border-radius:12px;overflow:hidden;
+    background:var(--bg-sub);position:relative;
+  }
+  .detail-cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .detail-cover .slate{padding:10px}
+  .detail-cover .slate-no{font-size:20px}
+  .detail-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .detail-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .cat-tag{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;
+    color:var(--text-2);background:var(--bg-sub);padding:3px 8px;border-radius:999px;
+  }
+  .cat-tag i{width:6px;height:6px;border-radius:999px;display:inline-block;flex:none}
+  .status-pill{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;
+    padding:3px 8px;border-radius:999px;background:var(--bg-sub);color:var(--text);
+  }
+  .status-pill i{width:6px;height:6px;border-radius:999px;display:inline-block;flex:none;background:#18181B}
+  .status-pill.st-wish{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+  .status-pill.st-wish i{background:transparent;border:1.5px solid #A1A1AA}
+  .status-pill.st-doing{background:#EFF6FF;color:#1D4ED8}
+  .status-pill.st-doing i{background:#3B82F6}
+  .status-pill.st-done{background:#18181B;color:#fff}
+  .status-pill.st-done i{background:#fff}
+  .detail-title{margin:0;font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.22;overflow-wrap:anywhere}
+  .detail-rating{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+  .detail-rating span{font-size:12px;font-weight:600;color:var(--text-3)}
+  .detail-facts{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;
+    margin:4px 0 0;padding-top:12px;border-top:1px solid var(--border);
+  }
+  .fact{min-width:0}
+  .fact dt{font-size:11px;font-weight:650;color:var(--text-3);margin-bottom:2px;letter-spacing:.02em}
+  .fact dd{margin:0;font-size:13.5px;font-weight:550;color:var(--text);overflow-wrap:anywhere}
+  .detail-section{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+  .detail-section h3{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--text-3)}
+  .detail-memo{margin:0;font-size:14px;line-height:1.65;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+  .quote-list{display:flex;flex-direction:column;gap:8px}
+  .quote-item{
+    margin:0;padding:11px 14px;background:var(--bg-sub);border-radius:10px;
+    border-left:3px solid var(--accent);font-size:13.5px;line-height:1.55;color:var(--text);
+    overflow-wrap:anywhere;
+  }
+  .sample-note{margin:16px 0 0;font-size:12px;color:var(--text-3)}
+  .detail-actions{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:22px;padding-top:16px;border-top:1px solid var(--border);
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
+  /* ============ Form ============ */
+  .field{margin-bottom:16px}
+  .field-label{
+    display:flex;align-items:center;gap:6px;margin-bottom:7px;
+    font-size:12.5px;font-weight:650;color:var(--text);
+  }
+  .field-label .opt{font-size:11px;font-weight:550;color:var(--text-3)}
+  .req{font-size:10px;font-weight:650;color:#fff;background:var(--accent);border-radius:4px;padding:1px 5px}
+  .input,.select,.textarea{
+    width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;
+    font-size:14px;color:var(--text);padding:0 12px;height:40px;outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .textarea{height:auto;min-height:84px;padding:10px 12px;line-height:1.55;resize:vertical}
+  .input:focus,.select:focus,.textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgb(24 24 27 / .07)}
+  .input::placeholder,.textarea::placeholder{color:var(--text-3)}
+  .select{
+    appearance:none;-webkit-appearance:none;padding-right:32px;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2352525B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;
+  }
+  .hint{margin:6px 0 0;font-size:11.5px;line-height:1.55;color:var(--text-3)}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .inline-row{display:flex;gap:8px}
+  .inline-row .input{flex:1;min-width:0}
+  .unit-select{width:92px;flex:none}
+  .pick-row{display:flex;flex-wrap:wrap;gap:6px}
+  .pick-chip{
+    height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--border);
+    background:#fff;font-size:13px;font-weight:550;color:var(--text-2);cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  }
+  .pick-chip i{width:7px;height:7px;border-radius:999px;display:inline-block;flex:none}
+  .pick-chip:hover{background:var(--bg-sub)}
+  .pick-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}
+  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .seg button{
+    height:38px;padding:0 6px;border-radius:9px;border:1px solid var(--border);
+    background:#fff;font-size:13px;font-weight:550;color:var(--text-2);cursor:pointer;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg button:hover{background:var(--bg-sub)}
+  .seg button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}
+  .rating-row{display:flex;align-items:center;gap:12px}
+  .range{
+    -webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:999px;
+    background:linear-gradient(to right, #18181B var(--pct,0%), #E4E4E7 var(--pct,0%));
+    outline:none;margin:0;
+  }
+  .range::-webkit-slider-thumb{
+    -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+    background:#fff;border:2px solid #18181B;box-shadow:0 1px 3px rgb(9 9 11 / .2);cursor:pointer;
+  }
+  .range::-moz-range-thumb{
+    width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #18181B;cursor:pointer;
+  }
+  .rating-out{width:44px;flex:none;text-align:right;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+  .rating-out.none{color:var(--text-3);font-weight:600}
+  .quote-edit-row{display:flex;gap:6px;margin-bottom:6px}
+  .quote-edit-row .input{flex:1;min-width:0}
+  .row-del{
+    width:38px;flex:none;border-radius:10px;border:1px solid var(--border);background:#fff;
+    color:var(--text-3);font-size:12px;cursor:pointer;
+  }
+  .row-del:hover{background:var(--bg-sub);color:var(--text)}
+  .cover-pick{display:flex;gap:12px;align-items:flex-start}
+  .cover-preview{
+    width:84px;flex:none;aspect-ratio:4/5;border-radius:10px;border:1px solid var(--border);
+    background:var(--bg-sub);overflow:hidden;display:flex;align-items:center;justify-content:center;
+    color:var(--text-3);font-size:20px;
+  }
+  .cover-preview img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover-actions{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+  .form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+
+  /* ============ Manage ============ */
+  .m-section{margin-bottom:24px}
+  .m-section:last-child{margin-bottom:0}
+  .m-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .m-head h3{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--text-3)}
+  .cat-list{border-top:1px solid var(--border)}
+  .cat-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+  .cat-badge{
+    width:36px;height:36px;border-radius:9px;border:1px solid var(--border);flex:none;
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  .cat-main{flex:1;min-width:0}
+  .cat-name{display:block;font-size:13.5px;font-weight:650;letter-spacing:-.02em}
+  .cat-meta{display:block;margin-top:2px;font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .data-list{border-top:1px solid var(--border)}
+  .data-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .data-text{min-width:0}
+  .data-text strong{display:block;font-size:13px;font-weight:650;letter-spacing:-.02em}
+  .data-text span{display:block;margin-top:2px;font-size:11.5px;color:var(--text-3);line-height:1.45}
+  .data-text .danger-text{color:var(--danger)}
+  .back-btn{
+    border:0;background:transparent;padding:6px 0;margin:-4px 0 10px;
+    font-size:12.5px;font-weight:600;color:var(--text-2);cursor:pointer;
+  }
+  .back-btn:hover{color:var(--text)}
+  .emoji-row{display:flex;flex-direction:column;gap:8px}
+  .emoji-input{width:64px;text-align:center;font-size:18px;padding:0}
+  .emoji-presets{display:flex;flex-wrap:wrap;gap:6px}
+  .emoji-btn{
+    width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:#fff;
+    font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .emoji-btn:hover{background:var(--bg-sub)}
+  .emoji-btn.active{border-color:var(--accent);background:var(--bg-sub);box-shadow:0 0 0 2px rgb(24 24 27 / .08)}
+  .swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .swatch{
+    width:26px;height:26px;border-radius:8px;border:2px solid #fff;cursor:pointer;
+    box-shadow:0 0 0 1px var(--border);padding:0;
+  }
+  .swatch.active{box-shadow:0 0 0 2px var(--accent)}
+  .custom-color{display:inline-flex;align-items:center;gap:8px;margin-left:4px;font-size:11.5px;color:var(--text-2)}
+  .custom-color input{width:28px;height:28px;border:1px solid var(--border);border-radius:7px;padding:2px;background:#fff;cursor:pointer}
+  .status-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .status-inputs label{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .status-inputs span{font-size:11px;font-weight:600;color:var(--text-3)}
+  .status-inputs .input{height:36px;font-size:13px;padding:0 10px}
+  .cat-delete{width:100%;margin-top:6px}
+  .text-danger{color:var(--danger)}
+
+  /* ============ Dialog ============ */
+  .dialog-backdrop{
+    position:fixed;inset:0;z-index:90;background:rgb(9 9 11 / .45);
+    opacity:0;transition:opacity .16s;
+  }
+  .dialog-backdrop.show{opacity:1}
+  .dialog{
+    position:fixed;left:50%;top:50%;z-index:100;
+    width:min(360px, calc(100vw - 32px));padding:22px;
+    background:#fff;border-radius:16px;box-shadow:var(--shadow-md);
+    transform:translate(-50%,-48%);opacity:0;transition:opacity .16s, transform .16s;
+  }
+  .dialog.show{opacity:1;transform:translate(-50%,-50%)}
+  .dialog h3{margin:0 0 8px;font-size:16px;font-weight:750;letter-spacing:-.02em}
+  .dialog p{margin:0 0 18px;font-size:13px;line-height:1.55;color:var(--text-2)}
+  .dialog-actions{display:flex;justify-content:flex-end;gap:8px}
+
+  /* ============ Toast ============ */
+  .toast{
+    position:fixed;left:50%;bottom:28px;z-index:120;
+    transform:translate(-50%,12px);opacity:0;pointer-events:none;
+    background:var(--accent);color:#fff;font-size:13px;font-weight:550;
+    padding:10px 16px;border-radius:999px;
+    max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    transition:opacity .2s, transform .2s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ============ Responsive ============ */
+  @media (max-width:980px){
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .t-head,.t-row{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 100px 74px 104px 52px}
+  }
+  @media (max-width:760px){
+    .gnb-inner{height:auto;flex-wrap:wrap;padding:10px 16px 0;gap:0;row-gap:8px}
+    .brand{height:36px;margin-right:auto;font-size:13px}
+    .brand-mark{width:22px;height:22px}
+    .gnb-actions{height:36px}
+    .tabs{
+      order:3;flex:0 0 100%;width:calc(100% + 32px);margin:0 -16px;
+      justify-content:flex-start;padding:0 16px 8px;gap:2px;
+    }
+    .main{padding:18px 16px 64px}
+    .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .stat{padding:14px 14px}
+    .stat:nth-child(2),.stat:nth-child(3){border-left:1px solid var(--border)}
+    .stat-dist{grid-column:1 / -1;border-left:0;border-top:1px solid var(--border);padding:13px 14px 12px}
+    .stat-value{font-size:22px}
+    .stat-sub{display:none}
+    .stat-label{margin-bottom:7px}
+    .toolbar{flex-wrap:wrap}
+    .search{flex:1 1 100%}
+    .year-select{flex:1;min-width:0}
+    .cat-head{align-items:flex-start;flex-direction:column;gap:14px}
+    .cat-title{font-size:23px}
+
+    .t-head{display:none}
+    .t-row{display:flex;align-items:center;gap:10px;padding:10px 12px}
+    .t-title-cell{flex:1;min-width:0}
+    .t-cell.col-2,.t-cell.col-date,.t-cell.col-vol{display:none}
+    .t-cell.col-status{flex:none}
+    .t-cell.col-rating{flex:none;width:46px}
+    .t-sub{display:none}
+    .t-meta-mobile{display:block}
+
+    .sheet{
+      left:0;right:0;top:auto;bottom:0;width:100%;max-height:92vh;
+      border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0;
+      transform:translateY(16px);
+    }
+    .sheet.open{transform:translateY(0)}
+    .sheet-head{padding:14px 16px}
+    .sheet-body{padding:16px}
+
+    .detail-top{gap:14px}
+    .detail-cover{width:104px}
+    .detail-title{font-size:20px}
+    .detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .card{border-radius:12px}
+    .card-body{padding:10px 10px 11px}
+    .card-title{font-size:13.5px}
+    .card-line{font-size:11.5px}
+    .slate{padding:10px 11px}
+    .slate-no{font-size:22px}
+  }
+  @media (max-width:380px){
+    .grid-2{grid-template-columns:1fr}
+    .status-inputs{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="head">
-    <div class="brand">
-      <h1 class="title">Culture Shelf</h1>
-      <p class="summary" id="summary">기록을 불러오는 중…</p>
-    </div>
-    <div class="head-actions">
-      <button class="icon-btn" id="btnSettings" type="button" aria-label="선반 관리" title="선반 관리">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+<header class="gnb">
+  <div class="gnb-inner">
+    <a class="brand" href="./" aria-label="Culture Index 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none"><rect width="5" height="5" rx="1.2" fill="#fff"/><rect x="7" width="5" height="5" rx="1.2" fill="#fff" opacity=".45"/><rect y="7" width="5" height="5" rx="1.2" fill="#fff" opacity=".45"/><rect x="7" y="7" width="5" height="5" rx="1.2" fill="#fff"/></svg>
+      </span>
+      CULTURE INDEX
+    </a>
+    <nav class="tabs" id="catTabs" aria-label="카테고리"></nav>
+    <div class="gnb-actions">
+      <button class="btn-new" id="btnAdd" type="button" aria-label="새 기록 추가">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        New
       </button>
-      <button class="icon-btn" id="btnAddTop" type="button" aria-label="기록 추가" title="기록 추가">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <button class="icon-btn" id="btnSettings" type="button" aria-label="설정" title="설정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </div>
-  </header>
+  </div>
+</header>
 
+<main class="main">
   <div class="notice" id="sampleBanner" hidden>
     <span id="sampleBannerText" aria-live="polite"></span>
     <button type="button" id="btnClearSamples">예시 비우기</button>
   </div>
 
-  <div class="controls">
-    <div class="control-row">
-      <div class="search-wrap">
-        <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
-        <input class="search-input" id="searchInput" type="search" placeholder="제목·만든 사람·한줄평 검색" autocomplete="off" enterkeyhint="search" aria-label="검색">
-        <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
-      </div>
-      <select class="year-select" id="yearFilter" aria-label="연도 필터"></select>
-      <div class="view-toggle" role="group" aria-label="보기 방식">
-        <button type="button" class="vt-btn active" data-view="shelf" aria-label="매체별 보기" title="매체별 보기">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg>
-        </button>
-        <button type="button" class="vt-btn" data-view="list" aria-label="목록 보기" title="목록 보기">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg>
-        </button>
-      </div>
+  <section class="stats" id="stats" aria-label="아카이브 요약"></section>
+
+  <div class="toolbar">
+    <div class="search">
+      <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+      <input class="search-input" id="searchInput" type="search" placeholder="제목 · 작가 · 메모 검색" autocomplete="off" enterkeyhint="search" aria-label="검색">
+      <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
     </div>
-    <div class="chips" id="catChips" aria-label="카테고리 필터"></div>
+    <select class="year-select" id="yearFilter" aria-label="연도 필터"></select>
+    <div class="view-toggle" role="group" aria-label="보기 방식">
+      <button type="button" class="vt-btn active" data-view="grid" aria-label="그리드 보기" title="그리드 보기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.4"/><rect x="13" y="4" width="7" height="7" rx="1.4"/><rect x="4" y="13" width="7" height="7" rx="1.4"/><rect x="13" y="13" width="7" height="7" rx="1.4"/></svg>
+      </button>
+      <button type="button" class="vt-btn" data-view="list" aria-label="목록 보기" title="목록 보기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
   </div>
 
-  <main id="main"></main>
-</div>
-
-<button type="button" class="fab" id="btnAdd" aria-label="기록 추가" title="기록 추가">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-</button>
+  <div id="main"></div>
+</main>
 
 <div class="overlay" id="overlay"></div>
 
 <!-- ===== Detail sheet ===== -->
 <section class="sheet" id="detailSheet" aria-hidden="true" aria-label="기록 보기">
   <div class="sheet-head">
-    <h2 class="sheet-title">기록 보기</h2>
+    <h2 class="sheet-title" id="detailTitle">기록</h2>
     <button class="sheet-close" type="button" data-close="detail" aria-label="닫기">✕</button>
   </div>
   <div class="sheet-body" id="detailBody"></div>
@@ -1685,33 +754,32 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     </div>
     <div class="field">
       <div class="field-label">카테고리 <span class="req">필수</span></div>
-      <div class="pick-row" id="fCatPicks"></div>
+      <div class="pick-row" id="fCatPicks" role="group" aria-label="카테고리 선택"></div>
     </div>
     <div class="field">
       <div class="field-label">상태</div>
-      <div class="seg" id="fStatus">
-        <button type="button" data-status="wish">♡ 보고 싶음</button>
-        <button type="button" data-status="doing">◐ 진행 중</button>
-        <button type="button" data-status="done">✓ 완료</button>
+      <div class="seg" id="fStatus" role="group" aria-label="상태 선택">
+        <button type="button" data-status="wish"></button>
+        <button type="button" data-status="doing"></button>
+        <button type="button" data-status="done"></button>
       </div>
     </div>
     <div class="grid-2">
       <div class="field">
-        <label class="field-label" for="fDate">날짜</label>
+        <label class="field-label" for="fDate" id="lblDate">날짜</label>
         <input class="input" id="fDate" type="date">
       </div>
       <div class="field">
-        <label class="field-label" for="fCreator">만든 사람</label>
-        <input class="input" id="fCreator" type="text" maxlength="60" placeholder="저자·감독·도시 등" autocomplete="off">
+        <label class="field-label" for="fCreator" id="lblCreator">만든 사람</label>
+        <input class="input" id="fCreator" type="text" maxlength="60" placeholder="이름" autocomplete="off">
       </div>
     </div>
     <div class="field">
-      <label class="field-label" for="fVolume">분량 <span class="opt">선택</span></label>
+      <label class="field-label" for="fVolume" id="lblVolume">분량 <span class="opt">선택</span></label>
       <div class="inline-row">
-        <input class="input" id="fVolume" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 320">
+        <input class="input" id="fVolume" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 10">
         <select class="select unit-select" id="fUnit" aria-label="분량 단위"></select>
       </div>
-      <p class="hint">쪽·분·화·일 같은 분량을 넣으면 매체별 진열에 두께·러닝타임·회차·기간으로 표시돼요.</p>
     </div>
     <div class="field">
       <div class="field-label">평점 <span class="opt">선택</span></div>
@@ -1721,37 +789,37 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       </div>
     </div>
     <div class="field">
-      <label class="field-label" for="fMemo">한줄평 · 감상</label>
+      <label class="field-label" for="fMemo">한줄평</label>
       <textarea class="textarea" id="fMemo" rows="3" placeholder="어땠는지 짧게 남겨 보세요"></textarea>
     </div>
     <div class="field">
-      <div class="field-label">기억에 남는 문장 · 대사</div>
+      <div class="field-label" id="lblQuotes">메모</div>
       <div class="quote-editor" id="fQuotes"></div>
-      <button type="button" class="ghost-btn" id="btnAddQuote">＋ 문장 추가</button>
+      <button type="button" class="ghost-btn" id="btnAddQuote">＋ 추가</button>
     </div>
     <div class="field">
-      <div class="field-label">표지 · 포스터 사진 <span class="opt">선택</span></div>
+      <div class="field-label">커버 사진 <span class="opt">선택</span></div>
       <div class="cover-pick">
         <div class="cover-preview" id="fCoverPreview"><span>🖼️</span></div>
         <div class="cover-actions">
           <button type="button" class="soft-btn" id="btnPickCover">사진 고르기</button>
-          <button type="button" class="text-danger" id="btnRemoveCover" hidden>사진 빼기</button>
+          <button type="button" class="text-btn text-danger" id="btnRemoveCover" hidden>사진 빼기</button>
           <p class="hint">고른 사진은 자동으로 줄여서 이 기기에 저장해요.</p>
         </div>
         <input type="file" id="fCover" accept="image/*" hidden>
       </div>
     </div>
     <div class="form-actions">
-      <button type="button" class="soft-btn" id="btnCancelEdit">취소</button>
-      <button type="button" class="key-btn" id="btnSaveEdit">꽂기</button>
+      <button type="button" class="btn" id="btnCancelEdit">취소</button>
+      <button type="button" class="btn btn-primary" id="btnSaveEdit">추가하기</button>
     </div>
   </div>
 </section>
 
 <!-- ===== Manage sheet ===== -->
-<section class="sheet" id="manageSheet" aria-hidden="true" aria-label="선반 관리">
+<section class="sheet" id="manageSheet" aria-hidden="true" aria-label="아카이브 설정">
   <div class="sheet-head">
-    <h2 class="sheet-title" id="manageTitle">선반 관리</h2>
+    <h2 class="sheet-title" id="manageTitle">아카이브 설정</h2>
     <button class="sheet-close" type="button" data-close="manage" aria-label="닫기">✕</button>
   </div>
   <div class="sheet-body" id="manageBody"></div>
@@ -1763,243 +831,246 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   <h3 id="dlgTitle"></h3>
   <p id="dlgMsg"></p>
   <div class="dialog-actions">
-    <button type="button" class="soft-btn" id="dlgCancel">취소</button>
-    <button type="button" class="key-btn" id="dlgOk">확인</button>
+    <button type="button" class="btn" id="dlgCancel">취소</button>
+    <button type="button" class="btn btn-primary" id="dlgOk">확인</button>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-
 (function () {
   'use strict';
 
-  /* ================= Constants ================= */
+  /* ============================================================
+     Constants
+  ============================================================ */
   const LS_KEY = 'culture-shelf.v1';
+  const APP_VERSION = 4;
 
-  const LAYOUT_STYLES = {
-    spine: { label: '책등', emoji: '📚', desc: '세로 책등 선반' },
-    poster: { label: '포스터', emoji: '🎬', desc: '2:3 아트 포스터' },
-    boxset: { label: '박스셋', emoji: '📺', desc: '16:10 와이드 카드' },
-    frame: { label: '액자', emoji: '🖼️', desc: '갤러리 매트 액자' },
-    ticket: { label: '티켓', emoji: '🎭', desc: '공연 티켓 스텁' },
-    postcard: { label: '여행 엽서', emoji: '✈️', desc: '가로 여행 포스트카드' }
-  };
-  const LAYOUT_KEYS = ['spine', 'poster', 'boxset', 'frame', 'ticket', 'postcard'];
-  const DEFAULT_LAYOUT_BY_ID = {
-    cat_book: 'spine', book: 'spine',
-    cat_movie: 'poster', movie: 'poster',
-    cat_drama: 'boxset', drama: 'boxset',
-    cat_exhibit: 'frame', exhibition: 'frame', exhibit: 'frame',
-    cat_show: 'ticket', performance: 'ticket', show: 'ticket',
-    cat_travel: 'postcard', travel: 'postcard'
-  };
-  const DEFAULT_LAYOUT_BY_NAME = { '책': 'spine', '영화': 'poster', '드라마': 'boxset', '전시': 'frame', '공연': 'ticket', '여행': 'postcard' };
-
-  function defaultLayoutFor(c) {
-    if (c && typeof c.layoutStyle === 'string' && LAYOUT_STYLES[c.layoutStyle]) return c.layoutStyle;
-    const byId = DEFAULT_LAYOUT_BY_ID[String((c && c.id) || '').toLowerCase()];
-    if (byId) return byId;
-    const nm = c && typeof c.name === 'string' ? c.name.trim() : '';
-    if (DEFAULT_LAYOUT_BY_NAME[nm]) return DEFAULT_LAYOUT_BY_NAME[nm];
-    return 'poster';
-  }
-
-  const DEFAULT_CATEGORIES = [
-    { id: 'cat_book', name: '책', emoji: '📚', color: '#5F6E82', unit: '쪽', layoutStyle: 'spine' },
-    { id: 'cat_movie', name: '영화', emoji: '🎬', color: '#A5685A', unit: '분', layoutStyle: 'poster' },
-    { id: 'cat_drama', name: '드라마', emoji: '📺', color: '#5E7A6B', unit: '화', layoutStyle: 'boxset' },
-    { id: 'cat_exhibit', name: '전시', emoji: '🖼️', color: '#A8874E', unit: '점', layoutStyle: 'frame' },
-    { id: 'cat_show', name: '공연', emoji: '🎭', color: '#86618A', unit: '분', layoutStyle: 'ticket' },
-    { id: 'cat_travel', name: '여행', emoji: '✈️', color: '#4F7A82', unit: '일', layoutStyle: 'postcard' }
-  ];
-  const TRAVEL_CATEGORY = DEFAULT_CATEGORIES[5];
-
-  const STATUS = {
-    wish: { label: '보고 싶음', glyph: '♡' },
-    doing: { label: '진행 중', glyph: '◐' },
-    done: { label: '완료', glyph: '✓' }
+  const UNITS = ['쪽', '분', '화', '일', '시간', '개', '점', '곡', '편'];
+  const UNIT_PLACEHOLDER = {
+    '쪽': '예: 320', '분': '예: 120', '화': '예: 16', '일': '예: 4',
+    '시간': '예: 2', '개': '예: 10', '점': '예: 30', '곡': '예: 12', '편': '예: 8'
   };
 
-  const UNITS = ['쪽', '분', '화', '시간', '점', '개', '일'];
-  const VOLUME_RANGE = {
-    '쪽': [150, 600],
-    '분': [80, 200],
-    '화': [8, 50],
-    '시간': [1, 5],
-    '점': [20, 300],
-    '개': [1, 40],
-    '일': [1, 14]
+  const GEN_STATUS = { wish: '하고 싶음', doing: '진행 중', done: '완료' };
+  const GEN_FIELDS = {
+    creatorLabel: '만든 사람',
+    volumeLabel: '분량',
+    dateLabel: '날짜',
+    memoLabel: '메모',
+    statusLabels: { wish: GEN_STATUS.wish, doing: GEN_STATUS.doing, done: GEN_STATUS.done }
   };
+
+  // 카테고리별 맞춤 용어 · 영문 라벨 · 모던 액센트 컬러
+  const PRESETS = {
+    cat_book: {
+      en: 'BOOK', color: '#4F46E5', unit: '쪽',
+      fields: {
+        creatorLabel: '저자', volumeLabel: '쪽수', dateLabel: '읽은 날짜', memoLabel: '밑줄·문장',
+        statusLabels: { wish: '읽고 싶음', doing: '읽는 중', done: '완독' }
+      }
+    },
+    cat_movie: {
+      en: 'FILM', color: '#E11D48', unit: '분',
+      fields: {
+        creatorLabel: '감독', volumeLabel: '러닝타임', dateLabel: '관람일', memoLabel: '기억에 남는 대사',
+        statusLabels: { wish: '보고 싶음', doing: '보는 중', done: '관람 완료' }
+      }
+    },
+    cat_drama: {
+      en: 'SERIES', color: '#7C3AED', unit: '화',
+      fields: {
+        creatorLabel: '연출·작가', volumeLabel: '회차', dateLabel: '시청일', memoLabel: '기억에 남는 대사',
+        statusLabels: { wish: '볼 예정', doing: '시청 중', done: '완주' }
+      }
+    },
+    cat_exhibit: {
+      en: 'EXHIBITION', color: '#D97706', unit: '분',
+      fields: {
+        creatorLabel: '장소·미술관', volumeLabel: '관람 시간', dateLabel: '방문일', memoLabel: '인상 깊었던 작품·메모',
+        statusLabels: { wish: '가고 싶음', doing: '관람 중', done: '다녀옴' }
+      }
+    },
+    cat_show: {
+      en: 'SHOW', color: '#DB2777', unit: '분',
+      fields: {
+        creatorLabel: '장소·출연', volumeLabel: '러닝타임', dateLabel: '관람일', memoLabel: '기억에 남는 장면·넘버',
+        statusLabels: { wish: '예매 전', doing: '관람 중', done: '관람 완료' }
+      }
+    },
+    cat_travel: {
+      en: 'TRAVEL', color: '#059669', unit: '일',
+      fields: {
+        creatorLabel: '국가·도시', volumeLabel: '일정', dateLabel: '출발일', memoLabel: '기록·스팟 메모',
+        statusLabels: { wish: '계획 중', doing: '여행 중', done: '다녀옴' }
+      }
+    }
+  };
+
+  const DEFAULT_ORDER = ['cat_book', 'cat_movie', 'cat_drama', 'cat_exhibit', 'cat_show', 'cat_travel'];
+  const DEFAULT_META = {
+    cat_book: { name: '책', emoji: '📚' },
+    cat_movie: { name: '영화', emoji: '🎬' },
+    cat_drama: { name: '드라마', emoji: '📺' },
+    cat_exhibit: { name: '전시', emoji: '🖼️' },
+    cat_show: { name: '공연', emoji: '🎭' },
+    cat_travel: { name: '여행', emoji: '✈️' }
+  };
+  // v3 이전 기본 카테고리 색상(따뜻한 뮤트 톤) — v4에서 새 액센트로 바꿔 준다
+  const OLD_DEFAULT_COLORS = {
+    cat_book: '#5F6E82', cat_movie: '#A5685A', cat_drama: '#5E7A6B',
+    cat_exhibit: '#A8874E', cat_show: '#86618A', cat_travel: '#4F7A82'
+  };
+
+  const PLACEHOLDERS = {
+    cat_book: { creator: '저자 이름', quote: '밑줄 친 문장을 적어 보세요', quoteAdd: '문장 추가' },
+    cat_movie: { creator: '감독 이름', quote: '기억에 남는 대사를 적어 보세요', quoteAdd: '대사 추가' },
+    cat_drama: { creator: '연출가·작가 이름', quote: '기억에 남는 대사를 적어 보세요', quoteAdd: '대사 추가' },
+    cat_exhibit: { creator: '미술관·장소 이름', quote: '인상 깊었던 작품이나 메모를 적어 보세요', quoteAdd: '작품·메모 추가' },
+    cat_show: { creator: '공연장·출연진', quote: '기억에 남는 장면이나 넘버를 적어 보세요', quoteAdd: '장면·넘버 추가' },
+    cat_travel: { creator: '국가 · 도시', quote: '기록할 스팟이나 메모를 적어 보세요', quoteAdd: '메모 추가' }
+  };
+  const GEN_PLACEHOLDER = { creator: '이름을 적어 보세요', quote: '메모를 적어 보세요', quoteAdd: '메모 추가' };
 
   const PALETTE = [
-    '#5F6E82', '#A5685A', '#5E7A6B', '#A8874E', '#86618A', '#6E7F5B',
-    '#B0714A', '#4F7A82', '#8E5B6E', '#6B6B76', '#9C6F3E', '#4E6A89'
+    '#4F46E5', '#E11D48', '#7C3AED', '#D97706', '#DB2777', '#059669',
+    '#0891B2', '#2563EB', '#18181B', '#52525B', '#71717A', '#0D9488'
   ];
-
   const EMOJI_PRESETS = ['📚', '🎬', '📺', '🖼️', '🎭', '🎧', '🎮', '🍽️', '✈️', '🌿', '☕', '🎤', '🪴', '🧩'];
 
   const SAMPLE_ITEMS = [
     {
-      id: 'sample_book_1',
-      title: '작별하지 않는다',
-      categoryId: 'cat_book',
-      status: 'done',
-      date: '2026-11-08',
-      creator: '한강',
-      volume: 332,
-      unit: '쪽',
-      rating: 4.5,
+      id: 'sample_book_1', title: '작별하지 않는다', categoryId: 'cat_book', status: 'done',
+      date: '2026-11-08', creator: '한강', volume: 332, unit: '쪽', rating: 4.5,
       memo: '제주의 겨울 바다처럼 차갑고 오래 마음에 남는 이야기. 문장이 조용한데 힘이 있다.',
-      quotes: ['기억은 우리를 다시 살게 하는 힘이다.'],
-      cover: '',
-      sample: true,
-      createdAt: '2026-11-08T12:00:00.000Z',
-      updatedAt: '2026-11-08T12:00:00.000Z'
+      quotes: ['기억은 우리를 다시 살게 하는 힘이다.'], cover: '', sample: true,
+      createdAt: '2026-11-08T12:00:00.000Z', updatedAt: '2026-11-08T12:00:00.000Z'
     },
     {
-      id: 'sample_book_2',
-      title: '여행의 이유',
-      categoryId: 'cat_book',
-      status: 'done',
-      date: '2026-09-12',
-      creator: '김영하',
-      volume: 208,
-      unit: '쪽',
-      rating: 4.0,
+      id: 'sample_book_2', title: '여행의 이유', categoryId: 'cat_book', status: 'done',
+      date: '2026-09-12', creator: '김영하', volume: 208, unit: '쪽', rating: 4.0,
       memo: '여행과 글쓰기에 대한 짧은 에세이. 기차에서 가볍게 읽기 좋았음.',
-      quotes: ['낯선 곳에서 나를 다시 만나는 일.'],
-      cover: '',
-      sample: true,
-      createdAt: '2026-09-12T12:00:00.000Z',
-      updatedAt: '2026-09-12T12:00:00.000Z'
+      quotes: ['낯선 곳에서 나를 다시 만나는 일.'], cover: '', sample: true,
+      createdAt: '2026-09-12T12:00:00.000Z', updatedAt: '2026-09-12T12:00:00.000Z'
     },
     {
-      id: 'sample_movie_1',
-      title: '인터스텔라',
-      categoryId: 'cat_movie',
-      status: 'done',
-      date: '2026-12-06',
-      creator: '크리스토퍼 놀란',
-      volume: 169,
-      unit: '분',
-      rating: 5.0,
+      id: 'sample_movie_1', title: '인터스텔라', categoryId: 'cat_movie', status: 'done',
+      date: '2026-12-06', creator: '크리스토퍼 놀란', volume: 169, unit: '분', rating: 5.0,
       memo: '다시 봐도 서재 씬이 제일 좋다. 시간과 사랑에 대한 이야기.',
-      quotes: ['사랑은 시간과 공간을 초월해 느낄 수 있는 유일한 것.'],
-      cover: '',
-      sample: true,
-      createdAt: '2026-12-06T12:00:00.000Z',
-      updatedAt: '2026-12-06T12:00:00.000Z'
+      quotes: ['사랑은 시간과 공간을 초월해 느낄 수 있는 유일한 것.'], cover: '', sample: true,
+      createdAt: '2026-12-06T12:00:00.000Z', updatedAt: '2026-12-06T12:00:00.000Z'
     },
     {
-      id: 'sample_drama_1',
-      title: '나의 해방일지',
-      categoryId: 'cat_drama',
-      status: 'done',
-      date: '2026-10-20',
-      creator: '박해영',
-      volume: 16,
-      unit: '화',
-      rating: 4.5,
+      id: 'sample_drama_1', title: '나의 해방일지', categoryId: 'cat_drama', status: 'done',
+      date: '2026-10-20', creator: '박해영', volume: 16, unit: '화', rating: 4.5,
       memo: '평범한 하루에도 의미가 있다는 걸 알려 주는 드라마.',
-      quotes: ['수고했어요, 오늘도.'],
-      cover: '',
-      sample: true,
-      createdAt: '2026-10-20T12:00:00.000Z',
-      updatedAt: '2026-10-20T12:00:00.000Z'
+      quotes: ['수고했어요, 오늘도.'], cover: '', sample: true,
+      createdAt: '2026-10-20T12:00:00.000Z', updatedAt: '2026-10-20T12:00:00.000Z'
     },
     {
-      id: 'sample_movie_2',
-      title: '라라랜드',
-      categoryId: 'cat_movie',
-      status: 'done',
-      date: '2026-08-15',
-      creator: '데이미언 셔젤',
-      volume: 128,
-      unit: '분',
-      rating: 4.5,
+      id: 'sample_movie_2', title: '라라랜드', categoryId: 'cat_movie', status: 'done',
+      date: '2026-08-15', creator: '데이미언 셔젤', volume: 128, unit: '분', rating: 4.5,
       memo: '노래와 색감이 좋아서 기분 전환할 때 다시 보고 싶은 영화.',
-      quotes: ['다시 시작해도 같은 선택을 할 거야.'],
-      cover: '',
-      sample: true,
-      createdAt: '2026-08-15T12:00:00.000Z',
-      updatedAt: '2026-08-15T12:00:00.000Z'
+      quotes: ['다시 시작해도 같은 선택을 할 거야.'], cover: '', sample: true,
+      createdAt: '2026-08-15T12:00:00.000Z', updatedAt: '2026-08-15T12:00:00.000Z'
     },
     {
-      id: 'sample_exhibit_1',
-      title: '국립현대미술관 서울 — 젊은 모색',
-      categoryId: 'cat_exhibit',
-      status: 'wish',
-      date: '2026-12-20',
-      creator: '국립현대미술관',
-      volume: null,
-      unit: '점',
-      rating: 0,
+      id: 'sample_exhibit_1', title: '국립현대미술관 서울 — 젊은 모색', categoryId: 'cat_exhibit', status: 'wish',
+      date: '2026-12-20', creator: '국립현대미술관', volume: null, unit: '분', rating: 0,
       memo: '연말에 꼭 가 보고 싶은 전시. 주말 오전이 한적하다고 함.',
-      quotes: [],
-      cover: '',
-      sample: true,
-      createdAt: '2026-12-20T12:00:00.000Z',
-      updatedAt: '2026-12-20T12:00:00.000Z'
+      quotes: [], cover: '', sample: true,
+      createdAt: '2026-12-20T12:00:00.000Z', updatedAt: '2026-12-20T12:00:00.000Z'
     },
     {
-      id: 'sample_show_1',
-      title: '오페라의 유령',
-      categoryId: 'cat_show',
-      status: 'done',
-      date: '2026-07-18',
-      creator: '앤드류 로이드 웨버',
-      volume: 150,
-      unit: '분',
-      rating: 5.0,
+      id: 'sample_show_1', title: '오페라의 유령', categoryId: 'cat_show', status: 'done',
+      date: '2026-07-18', creator: '앤드류 로이드 웨버', volume: 150, unit: '분', rating: 5.0,
       memo: '샹들리에가 떨어지는 장면은 직접 봐야 한다는 말이 맞았다.',
-      quotes: ['밤의 음악이 더 선명하게 들리던 순간.'],
-      cover: '',
-      sample: true,
-      createdAt: '2026-07-18T12:00:00.000Z',
-      updatedAt: '2026-07-18T12:00:00.000Z'
+      quotes: ['밤의 음악이 더 선명하게 들리던 순간.'], cover: '', sample: true,
+      createdAt: '2026-07-18T12:00:00.000Z', updatedAt: '2026-07-18T12:00:00.000Z'
     },
     {
-      id: 'sample_travel_1',
-      title: '마카오 · 홍콩',
-      categoryId: 'cat_travel',
-      status: 'wish',
-      date: '2026-12-30',
-      creator: '',
-      volume: 5,
-      unit: '일',
-      rating: 0,
+      id: 'sample_travel_1', title: '마카오 · 홍콩', categoryId: 'cat_travel', status: 'wish',
+      date: '2026-12-30', creator: '', volume: 5, unit: '일', rating: 0,
       memo: '연말에 마카오 반나절, 홍콩 사흘. 야경과 디즈니랜드를 보고 오기로.',
-      quotes: [],
-      cover: '',
-      sample: true,
-      createdAt: '2026-12-24T09:00:00.000Z',
-      updatedAt: '2026-12-24T09:00:00.000Z'
+      quotes: [], cover: '', sample: true,
+      createdAt: '2026-12-24T09:00:00.000Z', updatedAt: '2026-12-24T09:00:00.000Z'
     }
   ];
 
-  /* ================= State & storage ================= */
+  /* ============================================================
+     State & storage
+  ============================================================ */
   let state = null;
-  const ui = { view: 'shelf', category: 'all', year: 'all', query: '' };
-  const APP_VERSION = 3;
+  const ui = { view: 'grid', category: 'all', year: 'all', query: '' };
 
   function uid() {
     if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
     return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
   }
-
   function validColor(c) { return typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c); }
+  function str(v) { return typeof v === 'string' ? v.trim() : ''; }
+
+  function cloneStatusLabels(sl) {
+    return { wish: sl.wish, doing: sl.doing, done: sl.done };
+  }
+  function cloneFields(f) {
+    return {
+      creatorLabel: f.creatorLabel,
+      volumeLabel: f.volumeLabel,
+      dateLabel: f.dateLabel,
+      memoLabel: f.memoLabel,
+      statusLabels: cloneStatusLabels(f.statusLabels)
+    };
+  }
+  function presetFields(id) {
+    return PRESETS[id] ? PRESETS[id].fields : GEN_FIELDS;
+  }
+
+  function normalizeFields(raw, base) {
+    const b = base || GEN_FIELDS;
+    const r = raw && typeof raw === 'object' ? raw : {};
+    const sl = r.statusLabels && typeof r.statusLabels === 'object' ? r.statusLabels : {};
+    return {
+      creatorLabel: str(r.creatorLabel) || b.creatorLabel,
+      volumeLabel: str(r.volumeLabel) || b.volumeLabel,
+      dateLabel: str(r.dateLabel) || b.dateLabel,
+      memoLabel: str(r.memoLabel) || b.memoLabel,
+      statusLabels: {
+        wish: str(sl.wish) || b.statusLabels.wish,
+        doing: str(sl.doing) || b.statusLabels.doing,
+        done: str(sl.done) || b.statusLabels.done
+      }
+    };
+  }
+
+  function makeDefaultCategory(id) {
+    const p = PRESETS[id];
+    const m = DEFAULT_META[id];
+    return {
+      id: id,
+      name: m.name,
+      emoji: m.emoji,
+      color: p.color,
+      unit: p.unit,
+      en: p.en,
+      fields: cloneFields(p.fields)
+    };
+  }
 
   function normalizeCategory(c) {
-    const unit = UNITS.includes(c.unit) ? c.unit : '개';
+    const id = String(c.id);
+    const preset = PRESETS[id] || null;
+    const name = String(c.name || '이름 없음').slice(0, 30);
     return {
-      id: String(c.id),
-      name: String(c.name || '이름 없음').slice(0, 30),
+      id: id,
+      name: name,
       emoji: String(c.emoji || '📌').slice(0, 6),
-      color: validColor(c.color) ? c.color : '#6B6B76',
-      unit: unit,
-      layoutStyle: defaultLayoutFor(c)
+      color: validColor(c.color) ? c.color : (preset ? preset.color : '#52525B'),
+      unit: UNITS.indexOf(c.unit) !== -1 ? c.unit : (preset ? preset.unit : '개'),
+      en: str(c.en) || (preset ? preset.en : name.toUpperCase().slice(0, 14)),
+      fields: normalizeFields(c.fields, preset ? preset.fields : GEN_FIELDS)
     };
   }
 
@@ -2008,11 +1079,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       id: String(it.id),
       title: String(it.title || '').trim(),
       categoryId: String(it.categoryId || ''),
-      status: STATUS[it.status] ? it.status : 'done',
+      status: (it.status === 'wish' || it.status === 'doing' || it.status === 'done') ? it.status : 'done',
       date: (typeof it.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(it.date)) ? it.date : '',
       creator: String(it.creator || ''),
       volume: (Number(it.volume) > 0 ? Math.round(Number(it.volume)) : null),
-      unit: UNITS.includes(it.unit) ? it.unit : '',
+      unit: UNITS.indexOf(it.unit) !== -1 ? it.unit : '',
       rating: Math.min(5, Math.max(0, Math.round((Number(it.rating) || 0) * 2) / 2)),
       memo: String(it.memo || ''),
       quotes: Array.isArray(it.quotes) ? it.quotes.map(function (q) { return String(q).trim(); }).filter(Boolean) : [],
@@ -2027,39 +1098,60 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     return Object.assign({}, x, { quotes: (x.quotes || []).slice() });
   }
 
-  function withTravelCategory(cats) {
-    if (cats.some(function (c) { return c.id === TRAVEL_CATEGORY.id || c.name === TRAVEL_CATEGORY.name; })) return cats;
-    return cats.concat([Object.assign({}, TRAVEL_CATEGORY)]);
-  }
-
   function freshState(withSamples) {
     return {
       version: APP_VERSION,
-      categories: DEFAULT_CATEGORIES.map(function (c) { return Object.assign({}, c); }),
+      categories: DEFAULT_ORDER.map(makeDefaultCategory),
       items: withSamples ? SAMPLE_ITEMS.map(sampleCopy) : []
     };
   }
 
-  // v2 -> v3: 기존 기록은 그대로 두고, 여행 카테고리를 보강한다.
-  // 예시 기록이 아직 남아 있는 경우에만 마카오 · 홍콩 여행 예시 1개를 더한다.
+  // v1~v3 -> v4:
+  //  - 기존 기록·커스텀 카테고리 보존
+  //  - 6종 기본 카테고리 보장 + v4 맞춤 용어(fields) 부여
+  //  - 기본 카테고리 색상(따뜻한 뮤트)을 새 모던 액센트로 교체, 전시 단위 점 -> 분
+  //  - 예시 기록이 남아 있는 경우에만 빠진 예시를 보강
   function migrate(parsed) {
-    let cats = (parsed && Array.isArray(parsed.categories) ? parsed.categories : [])
+    const prevVersion = Number(parsed && parsed.version) || 1;
+    let rawCats = (parsed && Array.isArray(parsed.categories) ? parsed.categories : [])
       .filter(function (c) { return c && c.id && c.name; })
-      .map(normalizeCategory);
-    if (!cats.length) cats = DEFAULT_CATEGORIES.map(function (c) { return Object.assign({}, c); });
-    cats = withTravelCategory(cats);
+      .map(function (c) { return Object.assign({}, c); });
+    if (!rawCats.length) rawCats = DEFAULT_ORDER.map(makeDefaultCategory);
+
+    if (prevVersion < 4) {
+      rawCats = rawCats.map(function (c) {
+        const id = String(c.id);
+        const p = PRESETS[id];
+        if (!p) return c;
+        if (OLD_DEFAULT_COLORS[id] && String(c.color).toUpperCase() === OLD_DEFAULT_COLORS[id].toUpperCase()) {
+          c.color = p.color;
+        }
+        c.unit = p.unit;
+        c.en = p.en;
+        c.fields = cloneFields(p.fields);
+        return c;
+      });
+    }
+
+    let cats = rawCats.map(normalizeCategory);
+    DEFAULT_ORDER.forEach(function (id) {
+      if (!cats.some(function (c) { return c.id === id; })) cats.push(makeDefaultCategory(id));
+    });
     const ids = {};
     cats.forEach(function (c) { ids[c.id] = true; });
+
     const items = (parsed && Array.isArray(parsed.items) ? parsed.items : [])
       .filter(function (it) { return it && it.id && it.title; })
       .map(normalizeItem)
       .map(function (it) {
         if (!ids[it.categoryId]) it.categoryId = cats[0].id;
+        if (prevVersion < 4 && it.categoryId === 'cat_exhibit' && it.unit === '점') it.unit = '분';
         if (!it.unit) it.unit = (cats.find(function (c) { return c.id === it.categoryId; }) || cats[0]).unit;
         return it;
       });
+
     const hasSamples = items.some(function (it) { return it.sample; });
-    if (Number((parsed && parsed.version) || 1) < APP_VERSION && hasSamples) {
+    if (prevVersion < APP_VERSION && hasSamples) {
       const have = {};
       items.forEach(function (it) { have[it.id] = true; });
       SAMPLE_ITEMS.forEach(function (x) {
@@ -2091,22 +1183,23 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     }
   }
 
-  /* ================= Helpers ================= */
+  /* ============================================================
+     Helpers
+  ============================================================ */
   function esc(s) {
     return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-  function hexA(hex, alpha) {
-    if (!validColor(hex)) hex = '#6B6B76';
-    const a = Math.round(Math.min(1, Math.max(0, alpha)) * 255).toString(16).padStart(2, '0');
-    return hex + a;
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function getCat(id) {
     return state.categories.find(function (c) { return c.id === id; }) || null;
+  }
+  function fieldsOf(cat) {
+    return (cat && cat.fields) || GEN_FIELDS;
+  }
+  function statusLabel(cat, key) {
+    const f = fieldsOf(cat);
+    return (f.statusLabels && f.statusLabels[key]) || GEN_STATUS[key] || key;
   }
   function fmtDate(iso) {
     if (!iso) return '';
@@ -2118,100 +1211,75 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     if (!iso) return '';
     return iso.replace(/-/g, '.');
   }
-  function monthLabel(iso) {
-    if (!iso) return '·';
-    const p = iso.split('-');
-    return Number(p[1]) + '월';
-  }
   function volumeText(item, cat) {
     if (!item.volume) return '';
     const u = item.unit || (cat ? cat.unit : '');
     return item.volume + u;
   }
-  function titleFontSize(title) {
-    const n = Array.from(String(title || '').replace(/\s+/g, '')).length;
-    if (n <= 3) return 13.5;
-    if (n <= 5) return 12.5;
-    if (n <= 7) return 11.5;
-    if (n <= 9) return 10.5;
-    if (n <= 12) return 9.5;
-    if (n <= 16) return 8.8;
-    if (n <= 22) return 8.0;
-    return 7.4;
+  function cardLine(item, cat) {
+    const bits = [];
+    if (item.creator) bits.push(item.creator);
+    const vol = volumeText(item, cat);
+    if (vol) bits.push(vol);
+    if (!vol && item.date) bits.push(fmtShort(item.date));
+    if (!bits.length && item.date) bits.push(fmtShort(item.date));
+    return bits.join(' · ');
   }
-  function spineWidth(item) {
-    const v = Number(item.volume) || 0;
-    if (v > 0) {
-      const range = VOLUME_RANGE[item.unit] || [0, 100];
-      const t = Math.min(1, Math.max(0, (v - range[0]) / (range[1] - range[0])));
-      return Math.round(30 + t * 26);
-    }
-    const n = Array.from(String(item.title || '').replace(/\s+/g, '')).length;
-    if (n <= 3) return 34;
-    if (n <= 6) return 38;
-    if (n <= 10) return 42;
-    return 46;
+  function yearOf(item) {
+    if (item.date) return item.date.slice(0, 4);
+    if (item.createdAt) return String(item.createdAt).slice(0, 4);
+    return '';
   }
-  function mixHex(hex, to, t) {
-    if (!validColor(hex)) hex = '#6B6B76';
-    if (!validColor(to)) to = '#1C1B19';
-    const w = Math.min(1, Math.max(0, Number(t) || 0));
-    return '#' + [1, 3, 5].map(function (i) {
-      const a = parseInt(hex.slice(i, i + 2), 16);
-      const b = parseInt(to.slice(i, i + 2), 16);
-      const v = Math.round(a * (1 - w) + b * w);
-      return Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0');
-    }).join('');
-  }
-  function darkenHex(hex, factor) {
-    if (!validColor(hex)) hex = '#6B6B76';
-    const f = Math.min(1, Math.max(0, Number(factor) || 0));
-    return '#' + [1, 3, 5].map(function (i) {
-      const v = Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - f));
-      return Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0');
-    }).join('');
-  }
-  function firstChar(s) {
-    const arr = Array.from(String(s || '').trim());
-    return arr.length ? arr[0] : '';
-  }
-  function scoreText(rating) {
-    return Number(rating) > 0 ? '★ ' + Number(rating).toFixed(1) : '';
-  }
-  function sortShelfOrder(list, asc) {
+  function sortByDate(list) {
     return list.slice().sort(function (a, b) {
-      const da = a.date || (asc ? '9999-99-99' : '0000-00-00');
-      const db = b.date || (asc ? '9999-99-99' : '0000-00-00');
-      if (da !== db) return (da < db ? -1 : 1) * (asc ? 1 : -1);
+      const da = a.date || '';
+      const db = b.date || '';
+      if (da !== db) {
+        if (!da) return 1;
+        if (!db) return -1;
+        return da < db ? 1 : -1;
+      }
       const ca = a.createdAt || '', cb = b.createdAt || '';
-      if (ca !== cb) return (ca < cb ? -1 : 1) * (asc ? 1 : -1);
+      if (ca !== cb) return ca < cb ? 1 : -1;
       return 0;
     });
   }
+  function hexA(hex, alpha) {
+    if (!validColor(hex)) hex = '#52525B';
+    const a = Math.round(Math.min(1, Math.max(0, alpha)) * 255).toString(16).padStart(2, '0');
+    return hex + a;
+  }
 
-  /* ================= DOM refs ================= */
+  const ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+  /* ============================================================
+     DOM refs
+  ============================================================ */
   const $ = function (id) { return document.getElementById(id); };
-  const summaryEl = $('summary');
+  const statsEl = $('stats');
   const sampleBanner = $('sampleBanner');
   const sampleBannerText = $('sampleBannerText');
   const btnClearSamples = $('btnClearSamples');
   const searchInput = $('searchInput');
   const searchClear = $('searchClear');
-  const catChips = $('catChips');
+  const catTabs = $('catTabs');
   const yearFilter = $('yearFilter');
   const mainEl = $('main');
   const btnAdd = $('btnAdd');
-  const btnAddTop = $('btnAddTop');
-  const ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   const btnSettings = $('btnSettings');
-  const overlay = $('overlay');
+  const overlayEl = $('overlay');
   const detailSheet = $('detailSheet');
+  const detailTitle = $('detailTitle');
   const detailBody = $('detailBody');
   const editSheet = $('editSheet');
   const editTitle = $('editTitle');
   const fTitle = $('fTitle');
   const fCatPicks = $('fCatPicks');
   const fStatus = $('fStatus');
+  const lblDate = $('lblDate');
+  const lblCreator = $('lblCreator');
+  const lblVolume = $('lblVolume');
+  const lblQuotes = $('lblQuotes');
   const fDate = $('fDate');
   const fCreator = $('fCreator');
   const fVolume = $('fVolume');
@@ -2238,16 +1306,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   const dlgCancel = $('dlgCancel');
   const toastEl = $('toast');
 
-  // overlay element is created here if not in markup
-  let overlayEl = overlay;
-  if (!overlayEl) {
-    overlayEl = document.createElement('div');
-    overlayEl.className = 'overlay';
-    overlayEl.id = 'overlay';
-    document.body.appendChild(overlayEl);
-  }
-
-  /* ================= Toast & dialog ================= */
+  /* ============================================================
+     Toast & dialog
+  ============================================================ */
   let toastTimer = null;
   function toast(msg) {
     toastEl.textContent = msg;
@@ -2263,7 +1324,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       dlgTitle.textContent = opts.title || '';
       dlgMsg.textContent = opts.message || '';
       dlgOk.textContent = opts.okText || '확인';
-      dlgOk.classList.toggle('danger-key', !!opts.danger);
       dialog.hidden = false;
       dialogBackdrop.hidden = false;
       requestAnimationFrame(function () {
@@ -2294,7 +1354,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   dlgCancel.addEventListener('click', function () { closeDialog(false); });
   dialogBackdrop.addEventListener('click', function () { closeDialog(false); });
 
-  /* ================= Sheet handling ================= */
+  /* ============================================================
+     Sheets
+  ============================================================ */
   const sheets = [detailSheet, editSheet, manageSheet];
   sheets.forEach(function (s) {
     s.inert = true;
@@ -2307,9 +1369,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     document.body.classList.toggle('lock', anyOpen || dlgOpen);
   }
   function openSheet(sheet) {
-    sheets.forEach(function (s) {
-      if (s !== sheet) closeSheet(s, true);
-    });
+    sheets.forEach(function (s) { if (s !== sheet) closeSheet(s, true); });
     sheet.classList.add('open');
     sheet.inert = false;
     sheet.setAttribute('aria-hidden', 'false');
@@ -2345,7 +1405,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     if (open) closeSheet(open);
   });
 
-  /* ================= Rendering: header / chips / filters ================= */
+  /* ============================================================
+     Filtering & top-level rendering
+  ============================================================ */
   function filteredByYearQuery() {
     const q = ui.query.trim().toLowerCase();
     return state.items.filter(function (it) {
@@ -2359,44 +1421,97 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       return true;
     });
   }
-
   function filteredItems() {
     return filteredByYearQuery().filter(function (it) {
       return ui.category === 'all' || it.categoryId === ui.category;
     });
   }
 
-  function renderSummary() {
-    const items = state.items;
-    const rated = items.filter(function (it) { return it.rating > 0; });
-    const avg = rated.length ? rated.reduce(function (s, it) { return s + it.rating; }, 0) / rated.length : 0;
-    const thisYear = String(new Date().getFullYear());
-    const yearCount = items.filter(function (it) { return it.date && it.date.slice(0, 4) === thisYear; }).length;
-    const parts = ['기록 ' + items.length + '개'];
-    if (items.length) parts.push('올해 ' + yearCount + '개');
-    if (rated.length) parts.push('평균 ★ ' + avg.toFixed(1));
-    summaryEl.textContent = parts.join(' · ');
+  function searchPlaceholder() {
+    if (ui.category !== 'all') {
+      const cat = getCat(ui.category);
+      if (cat) return '제목 · ' + fieldsOf(cat).creatorLabel + ' · 메모 검색';
+    }
+    return '제목 · 작가 · 메모 검색';
   }
 
-  function renderSampleBanner() {
+  function renderStats() {
+    if (ui.category !== 'all') { statsEl.hidden = true; return; }
+    statsEl.hidden = false;
+    const items = state.items;
+    const total = items.length;
+    const thisYear = String(new Date().getFullYear());
+    const doneThisYear = items.filter(function (it) {
+      if (it.status !== 'done') return false;
+      const y = yearOf(it);
+      return y === thisYear;
+    }).length;
+    const rated = items.filter(function (it) { return it.rating > 0; });
+    const avg = rated.length ? rated.reduce(function (s, it) { return s + it.rating; }, 0) / rated.length : 0;
+
+    const dist = state.categories.map(function (c) {
+      return { c: c, n: items.filter(function (it) { return it.categoryId === c.id; }).length };
+    }).filter(function (x) { return x.n > 0; });
+
+    let barHTML = '';
+    let legendHTML = '';
+    if (total > 0 && dist.length) {
+      barHTML = dist.map(function (x) {
+        return '<span class="dist-seg" style="width:' + (x.n / total * 100).toFixed(2) + '%;background:' + esc(x.c.color) + '"></span>';
+      }).join('');
+      legendHTML = dist.map(function (x) {
+        return '<span><i style="background:' + esc(x.c.color) + '"></i>' + esc(x.c.name) + ' <b>' + x.n + '</b></span>';
+      }).join('');
+    } else {
+      barHTML = '<span class="dist-seg" style="width:100%;background:#E4E4E7"></span>';
+      legendHTML = '<span style="color:#A1A1AA">아직 기록이 없어요</span>';
+    }
+
+    statsEl.innerHTML =
+      '<div class="stat">' +
+        '<span class="stat-label">총 기록</span>' +
+        '<span class="stat-value">' + total + '<small>개</small></span>' +
+        '<span class="stat-sub">전체 아카이브</span>' +
+      '</div>' +
+      '<div class="stat">' +
+        '<span class="stat-label">올해 완료</span>' +
+        '<span class="stat-value">' + doneThisYear + '<small>개</small></span>' +
+        '<span class="stat-sub">' + thisYear + '년 기준</span>' +
+      '</div>' +
+      '<div class="stat">' +
+        '<span class="stat-label">평균 평점</span>' +
+        '<span class="stat-value">' + (rated.length ? avg.toFixed(1) : '–') + (rated.length ? '<small>/ 5</small>' : '') + '</span>' +
+        '<span class="stat-sub">' + (rated.length ? rated.length + '개 평점 기준' : '아직 평점이 없어요') + '</span>' +
+      '</div>' +
+      '<div class="stat stat-dist">' +
+        '<span class="stat-label">카테고리 분포</span>' +
+        '<div class="dist-bar" aria-hidden="true">' + barHTML + '</div>' +
+        '<div class="dist-legend">' + legendHTML + '</div>' +
+      '</div>';
+  }
+
+  function renderNotice() {
     const n = state.items.filter(function (it) { return it.sample; }).length;
     if (!n) { sampleBanner.hidden = true; return; }
     sampleBanner.hidden = false;
-    sampleBannerText.innerHTML = '예시 기록 <strong>' + n + '개</strong>를 보여 주고 있어요';
+    sampleBannerText.innerHTML = '예시 기록 <strong>' + n + '개</strong>가 포함되어 있어요';
   }
 
-  function renderChips() {
+  function renderTabs() {
     if (ui.category !== 'all' && !getCat(ui.category)) ui.category = 'all';
     const base = filteredByYearQuery();
     const counts = {};
     base.forEach(function (it) { counts[it.categoryId] = (counts[it.categoryId] || 0) + 1; });
-    let html = '<button type="button" class="chip' + (ui.category === 'all' ? ' active' : '') + '" data-cat="all">전체 <span class="chip-n">' + base.length + '</span></button>';
+    let html = '<button type="button" class="tab' + (ui.category === 'all' ? ' active' : '') + '" data-cat="all" aria-pressed="' + (ui.category === 'all') + '">All<span class="tab-n">' + base.length + '</span></button>';
     state.categories.forEach(function (cat) {
       const active = ui.category === cat.id;
-      html += '<button type="button" class="chip cat-chip' + (active ? ' active' : '') + '" data-cat="' + esc(cat.id) + '" style="--c:' + esc(cat.color) + '">' +
-        '<span class="dot"></span>' + esc(cat.name) + ' <span class="chip-n">' + (counts[cat.id] || 0) + '</span></button>';
+      html += '<button type="button" class="tab' + (active ? ' active' : '') + '" data-cat="' + esc(cat.id) + '" aria-pressed="' + active + '">' + esc(cat.name) + '<span class="tab-n">' + (counts[cat.id] || 0) + '</span></button>';
     });
-    catChips.innerHTML = html;
+    catTabs.innerHTML = html;
+    const activeTab = catTabs.querySelector('.tab.active');
+    if (activeTab && catTabs.scrollWidth > catTabs.clientWidth) {
+      catTabs.scrollLeft = Math.max(0, activeTab.offsetLeft - (catTabs.clientWidth - activeTab.offsetWidth) / 2);
+    }
   }
 
   function renderYearOptions() {
@@ -2408,322 +1523,222 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     yearFilter.value = ui.year;
   }
 
-  /* ================= Rendering: media layouts ================= */
-  function posterTitleClass(title) {
-    const n = Array.from(String(title || '').replace(/\s+/g, '')).length;
-    if (n <= 4) return 'sz-xl';
-    if (n <= 7) return 'sz-lg';
-    if (n <= 11) return 'sz-md';
-    return 'sz-sm';
+  /* ============================================================
+     Card / grid rendering
+  ============================================================ */
+  function slateHTML(cat, year, index) {
+    const en = String(cat.en || cat.name || 'INDEX').toUpperCase();
+    return '<span class="slate">' +
+      '<span class="slate-top">' +
+        '<span class="slate-label"><i style="background:' + esc(cat.color) + '"></i>' + esc(en) + '</span>' +
+        '<span class="slate-year">' + esc(year || '—') + '</span>' +
+      '</span>' +
+      '<span class="slate-no">' + String((Number(index) || 0) + 1).padStart(2, '0') + '</span>' +
+    '</span>';
   }
 
-  function spineHTML(it, cat) {
-    const w = spineWidth(it);
-    const fs = titleFontSize(it.title);
-    const st = STATUS[it.status] || STATUS.done;
-    const score = it.rating > 0 ? '★ ' + it.rating.toFixed(1) : '–';
-    const label = it.title + ' · ' + cat.name + ' · ' + st.label + (it.rating > 0 ? ' · 평점 ' + it.rating.toFixed(1) : '');
-    return '<button type="button" class="spine' + (it.cover ? ' has-cover' : '') + '" style="--w:' + w + 'px;--c:' + esc(cat.color) + '" data-open="' + esc(it.id) + '" aria-label="' + esc(label) + '">' +
-      (it.cover ? '<img class="spine-cover" src="' + it.cover + '" alt="">' : '') +
-      '<span class="spine-head"><span class="spine-month">' + monthLabel(it.date) + '</span><span class="spine-status st-' + it.status + '">' + st.glyph + '</span></span>' +
-      '<span class="spine-rule"></span>' +
-      '<span class="spine-title" style="font-size:' + fs + 'px">' + esc(it.title) + '</span>' +
-      '<span class="spine-foot"><span class="spine-score">' + score + '</span></span>' +
-    '</button>';
-  }
-
-  function posterHTML(it, cat, index) {
-    const st = STATUS[it.status] || STATUS.done;
-    const year = it.date ? it.date.slice(0, 4) : '';
-    const vol = volumeText(it, cat);
-    const meta = ['<span class="st-' + it.status + '">' + st.label + '</span>'];
-    if (vol) meta.push('<span>' + esc(vol) + '</span>');
-    if (it.rating > 0) meta.push('<span class="poster-star">★ ' + it.rating.toFixed(1) + '</span>');
-    const kicker = cat.name === '영화' ? 'Film' : 'Poster';
-    const no = 'No. ' + String((Number(index) || 0) + 1).padStart(2, '0');
-    const art = it.cover
-      ? '<img class="poster-img" src="' + it.cover + '" alt="">'
-      : '<span class="poster-fallback">' +
-          '<span class="poster-top"><span>' + esc(kicker) + '</span><span>' + esc(year || '—') + '</span></span>' +
-          '<span class="poster-center">' +
-            '<span class="poster-art-title ' + posterTitleClass(it.title) + '">' + esc(it.title) + '</span>' +
-            (it.creator ? '<span class="poster-director">' + esc(it.creator) + '</span>' : '') +
-          '</span>' +
-          '<span class="poster-bottom"><span>' + no + '</span><span>Culture Shelf</span></span>' +
-        '</span>';
-    const label = it.title + ' · ' + cat.name + ' · ' + st.label + (it.rating > 0 ? ' · 평점 ' + it.rating.toFixed(1) : '');
-    return '<button type="button" class="poster-card" data-open="' + esc(it.id) + '" style="--c:' + esc(cat.color) + ';--p1:' + mixHex(cat.color, '#3A3630', 0.64) + ';--p2:' + mixHex(cat.color, '#181715', 0.82) + '" aria-label="' + esc(label) + '">' +
-      '<span class="poster-art">' + art + '</span>' +
-      '<span class="poster-foot">' +
-        '<span class="poster-title">' + esc(it.title) + '</span>' +
-        '<span class="poster-meta">' + meta.join('') + '</span>' +
+  function cardHTML(it, cat, index) {
+    const st = it.status || 'done';
+    const cover = it.cover
+      ? '<img src="' + it.cover + '" alt="">'
+      : slateHTML(cat, yearOf(it), index);
+    const line = cardLine(it, cat);
+    const aria = it.title + ' · ' + cat.name + ' · ' + statusLabel(cat, st) + (it.rating > 0 ? ' · 평점 ' + it.rating.toFixed(1) : '');
+    return '<button type="button" class="card" data-open="' + esc(it.id) + '" aria-label="' + esc(aria) + '">' +
+      '<span class="card-cover">' + cover + '</span>' +
+      '<span class="card-body">' +
+        '<span class="card-title" title="' + esc(it.title) + '">' + esc(it.title) + '</span>' +
+        (line ? '<span class="card-line">' + esc(line) + '</span>' : '') +
+        '<span class="card-foot">' +
+          '<span class="status st-' + st + '"><i></i>' + esc(statusLabel(cat, st)) + '</span>' +
+          (it.rating > 0 ? '<span class="rating">★ ' + it.rating.toFixed(1) + '</span>' : '') +
+        '</span>' +
       '</span>' +
     '</button>';
   }
 
-  function boxsetHTML(it, cat) {
-    const st = STATUS[it.status] || STATUS.done;
-    const vol = volumeText(it, cat);
-    const score = it.rating > 0 ? '★ ' + it.rating.toFixed(1) : '';
-    const pct = it.status === 'done' ? 100 : it.status === 'doing' ? 62 : 0;
-    const pctLabel = it.status === 'done' ? '완주' : it.status === 'doing' ? '보는 중' : '볼 예정';
-    const screen = it.cover
-      ? '<img class="box-img" src="' + it.cover + '" alt="">'
-      : '<span class="box-fallback"><span class="box-kicker">Series</span></span>';
-    const subBits = [];
-    if (it.creator) subBits.push(esc(it.creator));
-    if (it.date) subBits.push(esc(fmtShort(it.date)));
-    const label = it.title + ' · ' + cat.name + ' · ' + st.label + (it.rating > 0 ? ' · 평점 ' + it.rating.toFixed(1) : '');
-    return '<button type="button" class="box-card" data-open="' + esc(it.id) + '" style="--c:' + esc(cat.color) + ';--b1:' + mixHex(cat.color, '#3A3630', 0.58) + ';--b2:' + mixHex(cat.color, '#181715', 0.8) + '" aria-label="' + esc(label) + '">' +
-      '<span class="box-screen">' + screen +
-        (vol ? '<span class="box-ep">' + esc(vol) + '</span>' : '') +
-      '</span>' +
-      '<span class="box-info">' +
-        '<span class="box-title-row"><span class="box-title">' + esc(it.title) + '</span>' + (score ? '<span class="box-score">' + score + '</span>' : '') + '</span>' +
-        (subBits.length ? '<span class="box-sub">' + subBits.join(' · ') + '</span>' : '') +
-        '<span class="box-progress"><span class="box-bar"><span class="box-fill" style="width:' + pct + '%"></span></span><span class="box-pct">' + pctLabel + '</span></span>' +
-      '</span>' +
-    '</button>';
+  function secHeadHTML(cat, count) {
+    return '<div class="sec-head">' +
+      '<div class="sec-left">' +
+        '<span class="sec-dot" style="background:' + esc(cat.color) + '"></span>' +
+        '<h2 class="sec-name">' + esc(cat.name) + '</h2>' +
+        '<span class="sec-count">' + count + '</span>' +
+      '</div>' +
+      '<div class="sec-actions">' +
+        '<button type="button" class="sec-btn" data-add="' + esc(cat.id) + '" aria-label="' + esc(cat.name) + ' 기록 추가">' + ICON_PLUS + ' 추가</button>' +
+        '<button type="button" class="sec-btn" data-cat-jump="' + esc(cat.id) + '">전체 보기 →</button>' +
+      '</div>' +
+    '</div>';
   }
 
-  function frameHTML(it, cat, index) {
-    const st = STATUS[it.status] || STATUS.done;
-    const metaBits = [];
-    if (it.creator) metaBits.push(esc(it.creator));
-    if (it.date) metaBits.push(esc(fmtShort(it.date)));
-    const art = it.cover
-      ? '<img class="frame-img" src="' + it.cover + '" alt="">'
-      : '<span class="frame-monogram" style="color:' + darkenHex(cat.color, 0.18) + '">' +
-          '<span class="frame-mono-circle">' + esc(firstChar(it.title)) + '</span>' +
-          '<span class="frame-mono-label">Exhibition</span>' +
-        '</span>';
-    const statusLine = (it.rating > 0 ? '★ ' + it.rating.toFixed(1) + ' · ' : '') + st.glyph + ' ' + st.label;
-    const label = it.title + ' · ' + cat.name + ' · ' + st.label + (it.rating > 0 ? ' · 평점 ' + it.rating.toFixed(1) : '');
-    return '<button type="button" class="frame-card" data-open="' + esc(it.id) + '" style="--c:' + esc(cat.color) + ';--mat:' + hexA(cat.color, 0.08) + '" aria-label="' + esc(label) + '">' +
-      '<span class="frame-box"><span class="frame-mat"><span class="frame-art' + (it.cover ? ' has-img' : '') + '">' + art + '</span></span></span>' +
-      '<span class="frame-caption">' +
-        '<span class="frame-title">' + esc(it.title) + '</span>' +
-        (metaBits.length ? '<span class="frame-meta">' + metaBits.join(' · ') + '</span>' : '') +
-        '<span class="frame-status st-' + it.status + '">' + statusLine + '</span>' +
-      '</span>' +
-    '</button>';
-  }
-
-  function ticketHTML(it, cat) {
-    const st = STATUS[it.status] || STATUS.done;
-    const vol = volumeText(it, cat);
-    const subBits = [];
-    if (it.creator) subBits.push(esc(it.creator));
-    if (vol) subBits.push(esc(vol));
-    const kick = (it.date ? fmtShort(it.date) + ' · ' : '') + cat.name;
-    const label = it.title + ' · ' + cat.name + ' · ' + st.label + (it.rating > 0 ? ' · 평점 ' + it.rating.toFixed(1) : '');
-    return '<button type="button" class="ticket" data-open="' + esc(it.id) + '" style="--c:' + esc(cat.color) + '" aria-label="' + esc(label) + '">' +
-      '<span class="ticket-main">' +
-        '<span class="ticket-kicker">' + esc(kick) + '</span>' +
-        '<span class="ticket-title">' + esc(it.title) + '</span>' +
-        (subBits.length ? '<span class="ticket-sub">' + subBits.join(' · ') + '</span>' : '') +
-      '</span>' +
-      '<span class="ticket-stub">' +
-        (it.rating > 0 ? '<span class="ticket-score">★ ' + it.rating.toFixed(1) + '</span>' : '<span class="ticket-score none">–</span>') +
-        '<span class="ticket-status st-' + it.status + '">' + st.glyph + ' ' + st.label + '</span>' +
-      '</span>' +
-    '</button>';
-  }
-
-  function postcardHTML(it, cat) {
-    const st = STATUS[it.status] || STATUS.done;
-    const vol = volumeText(it, cat);
-    const dateTxt = fmtShort(it.date);
-    const stamp = it.cover
-      ? '<span class="postcard-stamp has-img"><img src="' + it.cover + '" alt=""></span>'
-      : '<span class="postcard-stamp" style="--cd:' + darkenHex(cat.color, 0.08) + ';--cd2:' + hexA(cat.color, 0.55) + '">' +
-          '<b>' + esc(vol || '–') + '</b>' +
-          '<small>' + (vol ? 'Days' : 'Trip') + '</small>' +
-        '</span>';
-    const kickBits = ['<span class="pc-tag" style="--cd:' + darkenHex(cat.color, 0.08) + '">Travel</span>'];
-    if (it.creator) kickBits.push('<span>' + esc(it.creator) + '</span>');
-    if (dateTxt) kickBits.push('<span>' + esc(dateTxt) + '</span>');
-    const label = it.title + ' · ' + cat.name + ' · ' + st.label + (it.rating > 0 ? ' · 평점 ' + it.rating.toFixed(1) : '');
-    return '<button type="button" class="postcard" data-open="' + esc(it.id) + '" style="--c:' + esc(cat.color) + ';--cd:' + darkenHex(cat.color, 0.08) + ';--pcwash:' + hexA(cat.color, 0.08) + '" aria-label="' + esc(label) + '">' +
-      '<span class="postcard-main">' +
-        '<span class="postcard-kicker">' + kickBits.join('') + '</span>' +
-        '<span class="postcard-city">' + esc(it.title) + '</span>' +
-        (it.rating > 0 ? '<span class="postcard-line">★ ' + it.rating.toFixed(1) + '</span>' : '') +
-        (it.memo ? '<span class="postcard-memo">' + esc(it.memo) + '</span>' : '') +
-      '</span>' +
-      '<span class="postcard-side">' +
-        stamp +
-        '<span class="postcard-status st-' + it.status + '">' + st.glyph + ' ' + st.label + '</span>' +
-      '</span>' +
-    '</button>';
-  }
-
-  function layoutBodyHTML(cat, list, style, compact) {
-    if (style === 'spine') {
-      return '<div class="shelf-books">' + list.map(function (it) { return spineHTML(it, cat); }).join('') + '</div><div class="shelf-line" aria-hidden="true"></div>';
-    }
-    if (style === 'boxset') {
-      const cards = list.map(function (it) { return boxsetHTML(it, cat); }).join('');
-      return compact ? '<div class="box-row">' + cards + '</div>' : '<div class="box-grid">' + cards + '</div>';
-    }
-    if (style === 'frame') {
-      return '<div class="frame-grid">' + list.map(function (it, i) { return frameHTML(it, cat, i); }).join('') + '</div>';
-    }
-    if (style === 'ticket') {
-      return '<div class="ticket-list">' + list.map(function (it) { return ticketHTML(it, cat); }).join('') + '</div>';
-    }
-    if (style === 'postcard') {
-      return '<div class="postcard-list">' + list.map(function (it) { return postcardHTML(it, cat); }).join('') + '</div>';
-    }
-    const cards = list.map(function (it, i) { return posterHTML(it, cat, i); }).join('');
-    return compact ? '<div class="poster-row">' + cards + '</div>' : '<div class="poster-grid">' + cards + '</div>';
+  function catHeadHTML(cat, items) {
+    const f = fieldsOf(cat);
+    const rated = items.filter(function (it) { return it.rating > 0; });
+    const avg = rated.length ? (rated.reduce(function (s, it) { return s + it.rating; }, 0) / rated.length).toFixed(1) : '';
+    return '<div class="cat-head">' +
+      '<div class="cat-head-text">' +
+        '<p class="cat-kicker"><i style="background:' + esc(cat.color) + '"></i>' + esc(String(cat.en || 'CATEGORY').toUpperCase()) + '</p>' +
+        '<h2 class="cat-title">' + esc(cat.name) + ' <span class="n">' + items.length + '개</span>' +
+          (avg ? ' <span class="n">· 평균 ★ ' + avg + '</span>' : '') + '</h2>' +
+        '<div class="vocab">' +
+          '<span>' + esc(f.creatorLabel) + '</span>' +
+          '<span>' + esc(f.volumeLabel) + ' · ' + esc(cat.unit) + '</span>' +
+          '<span>' + esc(f.dateLabel) + '</span>' +
+          '<span>' + esc(statusLabel(cat, 'wish')) + ' → ' + esc(statusLabel(cat, 'doing')) + ' → ' + esc(statusLabel(cat, 'done')) + '</span>' +
+          '<span>' + esc(f.memoLabel) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-primary" data-add="' + esc(cat.id) + '">' + ICON_PLUS + ' 기록 추가</button>' +
+    '</div>';
   }
 
   function emptyHTML() {
     if (state.items.length > 0) {
       return '<div class="empty"><p class="empty-title">조건에 맞는 기록이 없어요</p><p class="empty-sub">필터를 바꾸거나 검색어를 지워 보세요.</p></div>';
     }
-    return '<div class="empty"><p class="empty-title">아직 선반이 비어 있어요</p><p class="empty-sub">읽은 책, 본 영화, 다녀온 전시와 여행을<br>하나씩 꽂아 볼까요?</p><button type="button" class="key-btn empty-btn" data-add="">' + ICON_PLUS + ' 첫 기록 추가</button></div>';
+    return '<div class="empty"><p class="empty-title">아직 기록이 없어요</p><p class="empty-sub">읽은 책, 본 영화, 다녀온 전시와 여행을<br>하나씩 인덱스에 남겨 볼까요?</p><button type="button" class="btn btn-primary" data-add="">' + ICON_PLUS + ' 첫 기록 추가</button></div>';
   }
 
-  function sectionHeadHTML(cat, count) {
-    return '<div class="shelf-head">' +
-      '<span class="shelf-dot" style="--c:' + esc(cat.color) + '"></span>' +
-      '<h2 class="shelf-name">' + esc(cat.name) + '</h2>' +
-      '<span class="shelf-count">' + count + '</span>' +
-      '<span class="shelf-rule"></span>' +
-      '<button type="button" class="sec-more" data-cat-jump="' + esc(cat.id) + '" aria-label="' + esc(cat.name) + ' 전체 보기">전체 보기</button>' +
-      '<button type="button" class="sec-add" data-add="' + esc(cat.id) + '" aria-label="' + esc(cat.name) + ' 기록 추가">' + ICON_PLUS + '</button>' +
-    '</div>';
-  }
-
-  function renderArchive(cat, items) {
-    const style = cat.layoutStyle || defaultLayoutFor(cat);
-    const meta = LAYOUT_STYLES[style] || LAYOUT_STYLES.poster;
-    const list = sortShelfOrder(items, style === 'spine');
-    const rated = list.filter(function (it) { return it.rating > 0; });
-    const avg = rated.length ? (rated.reduce(function (s, it) { return s + it.rating; }, 0) / rated.length).toFixed(1) : '';
-    const hero = '<div class="archive-hero" style="--c:' + esc(cat.color) + '">' +
-      '<div class="archive-text">' +
-        '<p class="archive-kicker">' + esc(meta.label) + ' · ' + esc(meta.desc) + '</p>' +
-        '<h2 class="archive-name">' + esc(cat.name) + '</h2>' +
-        '<p class="archive-meta">' + list.length + '개' + (avg ? ' · 평균 ★ ' + avg : '') + '</p>' +
-      '</div>' +
-      '<button type="button" class="archive-add" data-add="' + esc(cat.id) + '" aria-label="' + esc(cat.name) + ' 기록 추가">' + ICON_PLUS + ' 추가</button>' +
-    '</div>';
-    return hero + layoutBodyHTML(cat, list, style, false);
-  }
-
-  function renderShelf(items) {
-    if (!items.length) return emptyHTML();
+  function renderGrid(items) {
     if (ui.category !== 'all') {
       const cat = getCat(ui.category);
-      if (cat) return renderArchive(cat, items);
+      if (cat) {
+        const sorted = sortByDate(items);
+        if (!sorted.length) {
+          return catHeadHTML(cat, sorted) +
+            '<div class="empty"><p class="empty-title">아직 ' + esc(cat.name) + ' 기록이 없어요</p><p class="empty-sub">' + esc(fieldsOf(cat).creatorLabel) + ' · ' + esc(fieldsOf(cat).volumeLabel) + ' · ' + esc(fieldsOf(cat).dateLabel) + '로 첫 기록을 남겨 보세요.</p></div>';
+        }
+        return catHeadHTML(cat, sorted) +
+          '<div class="grid">' + sorted.map(function (it, i) { return cardHTML(it, cat, i); }).join('') + '</div>';
+      }
     }
+    if (!items.length) return emptyHTML();
     let html = '';
     state.categories.forEach(function (cat) {
       const list = items.filter(function (it) { return it.categoryId === cat.id; });
       if (!list.length) return;
-      const style = cat.layoutStyle || defaultLayoutFor(cat);
-      const sorted = sortShelfOrder(list, style === 'spine');
-      html += '<section class="shelf-unit unit-' + style + '" data-layout="' + style + '" aria-label="' + esc(cat.name) + '">' +
-        sectionHeadHTML(cat, list.length) +
-        layoutBodyHTML(cat, sorted, style, true) +
+      const sorted = sortByDate(list);
+      html += '<section class="sec" aria-label="' + esc(cat.name) + '">' +
+        secHeadHTML(cat, sorted.length) +
+        '<div class="grid">' + sorted.map(function (it, i) { return cardHTML(it, cat, i); }).join('') + '</div>' +
       '</section>';
     });
     return html;
   }
 
-  /* ================= Rendering: list ================= */
-  function listRowHTML(it) {
-    const cat = getCat(it.categoryId) || state.categories[0];
-    const st = STATUS[it.status] || STATUS.done;
-    const thumb = it.cover ? '<img src="' + it.cover + '" alt="">' : esc(cat.emoji);
-    const metaParts = [];
-    metaParts.push('<span><span class="cat-dot" style="--c:' + esc(cat.color) + '"></span>' + esc(cat.name) + '</span>');
-    if (it.creator) metaParts.push('<span>' + esc(it.creator) + '</span>');
-    if (it.date) metaParts.push('<span>' + fmtShort(it.date) + '</span>');
-    const vol = volumeText(it, cat);
-    return '<button type="button" class="list-row" data-open="' + esc(it.id) + '">' +
-      '<span class="list-thumb">' + thumb + '</span>' +
-      '<span class="list-main">' +
-        '<span class="list-title-row"><span class="list-title">' + esc(it.title) + '</span><span class="status-badge st-' + it.status + '">' + st.glyph + ' ' + st.label + '</span></span>' +
-        '<span class="list-meta">' + metaParts.join('<i>·</i>') + '</span>' +
-        (it.memo ? '<span class="list-memo">' + esc(it.memo) + '</span>' : '') +
-      '</span>' +
-      '<span class="list-right">' +
-        (it.rating > 0 ? '<span class="list-score">★ ' + it.rating.toFixed(1) + '</span>' : '') +
-        (vol ? '<span class="list-vol">' + esc(vol) + '</span>' : '') +
-      '</span>' +
-    '</button>';
-  }
-
+  /* ============================================================
+     List / table rendering
+  ============================================================ */
   function renderList(items) {
     if (!items.length) return emptyHTML();
-    const sorted = items.slice().sort(function (a, b) {
-      const da = a.date || '0000-00-00';
-      const db = b.date || '0000-00-00';
-      if (da !== db) return da < db ? 1 : -1;
-      return (a.createdAt || '') < (b.createdAt || '') ? 1 : -1;
-    });
-    return '<div class="list-card">' + sorted.map(listRowHTML).join('') + '</div>';
+    const sorted = sortByDate(items);
+    const single = ui.category !== 'all' ? getCat(ui.category) : null;
+    const f = single ? fieldsOf(single) : null;
+    const head = '<div class="t-head">' +
+      '<span>제목</span>' +
+      '<span>' + (single ? esc(f.creatorLabel) : '분류') + '</span>' +
+      '<span>' + (single ? esc(f.dateLabel) : '날짜') + '</span>' +
+      '<span>' + (single ? esc(f.volumeLabel) : '분량') + '</span>' +
+      '<span>상태</span>' +
+      '<span class="right">평점</span>' +
+    '</div>';
+    const rows = sorted.map(function (it) {
+      const cat = getCat(it.categoryId) || state.categories[0];
+      const cf = fieldsOf(cat);
+      const vol = volumeText(it, cat);
+      const col2 = single
+        ? esc(it.creator || '—')
+        : '<span class="t-cat"><i style="background:' + esc(cat.color) + '"></i>' + esc(cat.name) + '</span>';
+      const thumb = it.cover
+        ? '<span class="t-thumb"><img src="' + it.cover + '" alt=""></span>'
+        : '<span class="t-thumb slate-mini">' + esc(String(cat.en || cat.name || '').slice(0, 5).toUpperCase()) + '</span>';
+      const mobileMeta = [it.creator, vol, fmtShort(it.date)].filter(Boolean).join(' · ');
+      return '<button type="button" class="t-row" data-open="' + esc(it.id) + '">' +
+        '<span class="t-title-cell">' + thumb +
+          '<span class="t-title-wrap">' +
+            '<span class="t-title">' + esc(it.title) + '</span>' +
+            '<span class="t-sub">' + esc(it.creator || '') + '</span>' +
+            '<span class="t-meta-mobile">' + esc(mobileMeta) + '</span>' +
+          '</span>' +
+        '</span>' +
+        '<span class="t-cell col-2">' + col2 + '</span>' +
+        '<span class="t-cell col-date">' + (it.date ? esc(fmtShort(it.date)) : '—') + '</span>' +
+        '<span class="t-cell col-vol">' + (vol ? esc(vol) : '—') + '</span>' +
+        '<span class="t-cell col-status"><span class="status st-' + it.status + '"><i></i>' + esc(statusLabel(cat, it.status)) + '</span></span>' +
+        '<span class="t-cell right col-rating">' + (it.rating > 0 ? '★ ' + it.rating.toFixed(1) : '') + '</span>' +
+      '</button>';
+    }).join('');
+    return '<div class="table' + (single ? ' single' : '') + '">' + head + rows + '</div>';
   }
 
   function renderMain() {
     const items = filteredItems();
     const isFiltered = ui.category !== 'all' || ui.year !== 'all' || !!ui.query.trim();
     const resultLine = isFiltered ? '<p class="result-line">조건에 맞는 기록 <strong>' + items.length + '</strong>개</p>' : '';
-    mainEl.innerHTML = resultLine + (ui.view === 'shelf' ? renderShelf(items) : renderList(items));
+    mainEl.innerHTML = resultLine + (ui.view === 'grid' ? renderGrid(items) : renderList(items));
   }
 
   function renderAll() {
-    renderSummary();
-    renderSampleBanner();
-    renderChips();
+    renderNotice();
+    renderStats();
+    renderTabs();
     renderYearOptions();
     renderMain();
     document.querySelectorAll('.vt-btn').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-view') === ui.view);
     });
     searchClear.hidden = !ui.query;
+    searchInput.placeholder = searchPlaceholder();
   }
 
-  /* ================= Detail ================= */
+  /* ============================================================
+     Detail
+  ============================================================ */
   function openDetail(id) {
     const it = state.items.find(function (x) { return x.id === id; });
     if (!it) return;
     const cat = getCat(it.categoryId) || state.categories[0];
-    const st = STATUS[it.status] || STATUS.done;
+    const f = fieldsOf(cat);
+    const st = it.status || 'done';
     const vol = volumeText(it, cat);
-    const dateTxt = fmtDate(it.date);
     const quotes = (it.quotes || []).filter(Boolean);
-    const parts = [];
-    if (vol) parts.push('<span>' + esc(vol) + '</span>');
-    if (dateTxt) parts.push('<span>' + dateTxt + '</span>');
-    if (it.sample) parts.push('<span class="badge soft" style="--c:#8A7557;--cbg:rgb(240 233 218 / .9)">예시</span>');
 
+    const facts = [];
+    if (it.creator) facts.push([f.creatorLabel, it.creator]);
+    if (vol) facts.push([f.volumeLabel, vol]);
+    if (it.date) facts.push([f.dateLabel, fmtDate(it.date)]);
+
+    const coverInner = it.cover
+      ? '<img src="' + it.cover + '" alt="">'
+      : slateHTML(cat, yearOf(it), 0);
+
+    detailTitle.textContent = cat.name + ' · ' + f.dateLabel;
     detailBody.innerHTML =
-      '<div class="detail-hero" style="--c:' + esc(cat.color) + '">' +
-        '<div class="detail-cover" style="background:' + mixHex(cat.color, '#2E2A25', 0.55) + '">' + (it.cover ? '<img src="' + it.cover + '" alt="">' : '<span>' + esc(cat.emoji) + '</span>') + '</div>' +
-        '<div class="detail-info">' +
+      '<div class="detail-top">' +
+        '<div class="detail-cover">' + coverInner + '</div>' +
+        '<div class="detail-main">' +
           '<div class="detail-tags">' +
-            '<span class="badge soft" style="--c:' + darkenHex(cat.color, 0.1) + ';--cbg:' + hexA(cat.color, 0.13) + '">' + esc(cat.name) + '</span>' +
-            '<span class="status-badge st-' + it.status + '">' + st.glyph + ' ' + st.label + '</span>' +
+            '<span class="cat-tag"><i style="background:' + esc(cat.color) + '"></i>' + esc(cat.name) + '</span>' +
+            '<span class="status-pill st-' + st + '"><i></i>' + esc(statusLabel(cat, st)) + '</span>' +
+            (it.sample ? '<span class="cat-tag">예시</span>' : '') +
           '</div>' +
           '<h2 class="detail-title">' + esc(it.title) + '</h2>' +
-          (it.creator ? '<p class="detail-creator">' + esc(it.creator) + '</p>' : '') +
-          (parts.length ? '<div class="detail-row">' + parts.join('<i>·</i>') + '</div>' : '') +
-          (it.rating > 0 ? '<div class="detail-rating"><span>★</span> ' + it.rating.toFixed(1) + '</div>' : '') +
+          (it.rating > 0 ? '<div class="detail-rating">★ ' + it.rating.toFixed(1) + ' <span>/ 5</span></div>' : '') +
+          (facts.length ? '<dl class="detail-facts">' +
+            facts.map(function (pair) {
+              return '<div class="fact"><dt>' + esc(pair[0]) + '</dt><dd>' + esc(pair[1]) + '</dd></div>';
+            }).join('') +
+          '</dl>' : '') +
         '</div>' +
       '</div>' +
-      (it.memo ? '<section class="detail-section"><h3>한줄평 · 감상</h3><p class="detail-memo">' + esc(it.memo) + '</p></section>' : '') +
-      (quotes.length ? '<section class="detail-section" style="--c:' + esc(cat.color) + '"><h3>기억에 남는 문장 · 대사</h3><div class="quote-list">' +
+      (it.memo ? '<section class="detail-section"><h3>한줄평</h3><p class="detail-memo">' + esc(it.memo) + '</p></section>' : '') +
+      (quotes.length ? '<section class="detail-section"><h3>' + esc(f.memoLabel) + '</h3><div class="quote-list">' +
         quotes.map(function (q) { return '<blockquote class="quote-item">' + esc(q) + '</blockquote>'; }).join('') +
-        '</div></section>' : '') +
+      '</div></section>' : '') +
       (it.sample ? '<p class="sample-note">예시로 넣어 둔 기록이에요. 수정하거나 지우면 내 기록이 돼요.</p>' : '') +
       '<div class="detail-actions">' +
-        '<button type="button" class="text-danger" id="btnDeleteDetail">삭제</button>' +
-        '<button type="button" class="key-btn" id="btnEditDetail">수정하기</button>' +
+        '<button type="button" class="btn btn-danger-ghost" id="btnDeleteDetail">삭제</button>' +
+        '<button type="button" class="btn btn-primary" id="btnEditDetail">수정하기</button>' +
       '</div>';
 
     detailBody.querySelector('#btnEditDetail').addEventListener('click', function () {
@@ -2733,7 +1748,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     detailBody.querySelector('#btnDeleteDetail').addEventListener('click', function () {
       askConfirm({
         title: '이 기록을 지울까요?',
-        message: '‘' + it.title + '’ 기록이 선반에서 사라져요. 되돌릴 수 없어요.',
+        message: '‘' + it.title + '’ 기록이 아카이브에서 사라져요. 되돌릴 수 없어요.',
         okText: '지우기',
         danger: true
       }).then(function (ok) {
@@ -2750,29 +1765,38 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     detailBody.scrollTop = 0;
   }
 
-  /* ================= Editor ================= */
+  /* ============================================================
+     Editor
+  ============================================================ */
   let editor = null;
   let quotesDraft = [];
 
   function renderEditCats() {
     fCatPicks.innerHTML = state.categories.map(function (cat) {
       const active = editor.categoryId === cat.id;
-      return '<button type="button" class="pick-chip' + (active ? ' active' : '') + '" data-ecat="' + esc(cat.id) + '" style="--c:' + esc(cat.color) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + esc(cat.emoji) + ' ' + esc(cat.name) + '</button>';
+      return '<button type="button" class="pick-chip' + (active ? ' active' : '') + '" data-ecat="' + esc(cat.id) + '" aria-pressed="' + active + '">' +
+        '<i style="background:' + esc(cat.color) + '"></i>' + esc(cat.name) + '</button>';
     }).join('');
   }
 
   function renderStatusSeg() {
+    const cat = getCat(editor.categoryId) || state.categories[0];
     fStatus.querySelectorAll('button').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-status') === editor.status);
+      const key = b.getAttribute('data-status');
+      b.textContent = statusLabel(cat, key);
+      b.classList.toggle('active', key === editor.status);
+      b.setAttribute('aria-pressed', key === editor.status ? 'true' : 'false');
     });
   }
 
   function renderUnitOptions() {
-    if (UNITS.indexOf(editor.unit) === -1) editor.unit = '쪽';
+    const cat = getCat(editor.categoryId) || state.categories[0];
+    if (UNITS.indexOf(editor.unit) === -1) editor.unit = cat.unit || '개';
     fUnit.innerHTML = UNITS.map(function (u) {
       return '<option value="' + u + '"' + (u === editor.unit ? ' selected' : '') + '>' + u + '</option>';
     }).join('');
     fUnit.value = editor.unit;
+    fVolume.placeholder = UNIT_PLACEHOLDER[editor.unit] || '예: 10';
   }
 
   function updateRatingUI() {
@@ -2787,11 +1811,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     }
   }
 
+  function quotePlaceholder() {
+    const cat = editor ? getCat(editor.categoryId) : null;
+    const p = cat && PLACEHOLDERS[cat.id] ? PLACEHOLDERS[cat.id] : null;
+    return (p || GEN_PLACEHOLDER).quote;
+  }
+
   function renderQuoteEditor(focusIndex) {
+    const ph = quotePlaceholder();
     const rows = quotesDraft.map(function (q, i) {
       return '<div class="quote-edit-row">' +
-        '<input class="input quote-input" type="text" maxlength="220" data-idx="' + i + '" value="' + esc(q) + '" placeholder="기억에 남는 문장이나 대사를 적어 보세요" autocomplete="off">' +
-        '<button type="button" class="row-del" data-qdel="' + i + '" aria-label="문장 삭제">✕</button>' +
+        '<input class="input quote-input" type="text" maxlength="220" data-idx="' + i + '" value="' + esc(q) + '" placeholder="' + esc(ph) + '" autocomplete="off">' +
+        '<button type="button" class="row-del" data-qdel="' + i + '" aria-label="삭제">✕</button>' +
       '</div>';
     }).join('');
     fQuotes.innerHTML = rows;
@@ -2801,9 +1832,25 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     }
   }
 
+  // 카테고리에 따라 폼의 모든 용어를 실시간으로 바꾼다
+  function applyEditorVocab() {
+    const cat = getCat(editor.categoryId) || state.categories[0];
+    const f = fieldsOf(cat);
+    const ph = PLACEHOLDERS[cat.id] || GEN_PLACEHOLDER;
+    lblDate.textContent = f.dateLabel;
+    lblCreator.textContent = f.creatorLabel;
+    lblVolume.textContent = f.volumeLabel;
+    lblQuotes.textContent = f.memoLabel;
+    fCreator.placeholder = ph.creator;
+    fMemo.placeholder = '어땠는지 짧게 남겨 보세요';
+    btnAddQuote.textContent = '＋ ' + ph.quoteAdd;
+    renderStatusSeg();
+    renderQuoteEditor();
+  }
+
   function syncCoverPreview() {
     if (editor.cover) {
-      fCoverPreview.innerHTML = '<img src="' + editor.cover + '" alt="표지 미리보기">';
+      fCoverPreview.innerHTML = '<img src="' + editor.cover + '" alt="커버 미리보기">';
       btnRemoveCover.hidden = false;
       btnPickCover.textContent = '사진 바꾸기';
     } else {
@@ -2855,7 +1902,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     quotesDraft = editor.quotes.slice();
 
     editTitle.textContent = item ? '기록 수정' : '기록 추가';
-    btnSaveEdit.textContent = item ? '저장' : '꽂기';
+    btnSaveEdit.textContent = item ? '저장' : '추가하기';
     fTitle.value = editor.title;
     fDate.value = editor.date;
     fCreator.value = editor.creator;
@@ -2865,33 +1912,29 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     fCover.value = '';
 
     renderEditCats();
-    renderStatusSeg();
     renderUnitOptions();
     updateRatingUI();
-    renderQuoteEditor();
+    applyEditorVocab();
     syncCoverPreview();
 
     openSheet(editSheet);
     editSheet.querySelector('.sheet-body').scrollTop = 0;
   }
 
-  // Category picks
   fCatPicks.addEventListener('click', function (e) {
     const btn = e.target.closest('[data-ecat]');
     if (!btn) return;
     const newId = btn.getAttribute('data-ecat');
     if (newId === editor.categoryId) return;
-    const prevCat = getCat(editor.categoryId);
     const nextCat = getCat(newId);
     if (!nextCat) return;
-    // keep the unit in step with the category unless the user chose a custom one
-    if (!editor.unit || (prevCat && editor.unit === prevCat.unit)) editor.unit = nextCat.unit;
     editor.categoryId = newId;
+    editor.unit = nextCat.unit;
     renderEditCats();
     renderUnitOptions();
+    applyEditorVocab();
   });
 
-  // Status segment
   fStatus.addEventListener('click', function (e) {
     const btn = e.target.closest('button[data-status]');
     if (!btn) return;
@@ -2899,10 +1942,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     renderStatusSeg();
   });
 
-  fUnit.addEventListener('change', function () { editor.unit = fUnit.value; });
+  fUnit.addEventListener('change', function () {
+    editor.unit = fUnit.value;
+    fVolume.placeholder = UNIT_PLACEHOLDER[editor.unit] || '예: 10';
+  });
   fRating.addEventListener('input', updateRatingUI);
 
-  // Quotes editor
   fQuotes.addEventListener('input', function (e) {
     const inp = e.target.closest('.quote-input');
     if (!inp) return;
@@ -2916,12 +1961,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     renderQuoteEditor();
   });
   btnAddQuote.addEventListener('click', function () {
-    if (quotesDraft.length >= 12) { toast('문장은 12개까지 넣을 수 있어요'); return; }
+    if (quotesDraft.length >= 12) { toast('메모는 12개까지 넣을 수 있어요'); return; }
     quotesDraft.push('');
     renderQuoteEditor(quotesDraft.length - 1);
   });
 
-  // Cover picker
   btnPickCover.addEventListener('click', function () { fCover.click(); });
   btnRemoveCover.addEventListener('click', function () {
     editor.cover = '';
@@ -2980,21 +2024,19 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   function saveEditor() {
     const title = fTitle.value.trim();
     if (!title) { toast('제목을 입력해 주세요'); fTitle.focus(); return; }
-    if (!getCat(editor.categoryId)) { toast('카테고리를 골라 주세요'); return; }
+    const cat = getCat(editor.categoryId);
+    if (!cat) { toast('카테고리를 골라 주세요'); return; }
 
     const volRaw = fVolume.value.trim();
     let volume = null;
     if (volRaw !== '') {
       const n = Number(volRaw);
       if (!isFinite(n) || n <= 0) {
-        toast('분량은 1 이상의 숫자로 넣어 주세요');
+        toast(cat.fields.volumeLabel + '은 1 이상의 숫자로 넣어 주세요');
         fVolume.focus();
         return;
       }
       volume = Math.round(n);
-    }
-    if (quotesDraft.length < editor.quotes.length) {
-      // user removed a row; quotesDraft already updated
     }
     const quotes = quotesDraft.map(function (q) { return String(q).trim(); }).filter(Boolean).slice(0, 12);
     const rating = Math.round((Number(fRating.value) || 0) * 2) / 2;
@@ -3013,6 +2055,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       cover: editor.cover || ''
     };
 
+    const wasEdit = !!editor.id;
+    const savedCatId = editor.categoryId;
     if (editor.id) {
       const idx = state.items.findIndex(function (x) { return x.id === editor.id; });
       if (idx === -1) { toast('기록을 찾을 수 없어요'); return; }
@@ -3021,10 +2065,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       state.items.push(Object.assign({ id: uid(), sample: false, createdAt: now, updatedAt: now }, data));
     }
     if (!saveState()) return;
-    const wasEdit = !!editor.id;
     closeSheet(editSheet);
+    if (!wasEdit && ui.category !== 'all' && ui.category !== savedCatId) ui.category = savedCatId;
     renderAll();
-    toast(wasEdit ? '수정했어요' : '선반에 꽂았어요');
+    toast(wasEdit ? '수정했어요' : '기록을 추가했어요');
   }
 
   btnCancelEdit.addEventListener('click', function () { closeSheet(editSheet); });
@@ -3033,13 +2077,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     if (e.key === 'Enter') { e.preventDefault(); fCreator.focus(); }
   });
 
-  /* ================= Manage sheet ================= */
+  /* ============================================================
+     Manage sheet
+  ============================================================ */
   let manageMode = 'list';
   let catDraft = null;
 
   function renderManage() {
     if (manageMode === 'list') {
-      manageTitle.textContent = '선반 관리';
+      manageTitle.textContent = '아카이브 설정';
       renderManageList();
     } else {
       manageTitle.textContent = catDraft && catDraft.id ? '카테고리 수정' : '새 카테고리';
@@ -3047,34 +2093,33 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     }
   }
 
-  function bindClearSamples(btn) {
-    if (!btn) return;
-    btn.addEventListener('click', clearSamples);
-  }
-
   function renderManageList() {
     const sampleCount = state.items.filter(function (it) { return it.sample; }).length;
-    let html = '<section class="manage-section">' +
-      '<div class="section-head"><h3>카테고리</h3><button type="button" class="soft-btn small" id="btnAddCat">＋ 새 카테고리</button></div>' +
+    let html = '<section class="m-section">' +
+      '<div class="m-head"><h3>카테고리</h3><button type="button" class="soft-btn" id="btnAddCat">＋ 새 카테고리</button></div>' +
       '<div class="cat-list">' +
       state.categories.map(function (cat) {
         const n = state.items.filter(function (i) { return i.categoryId === cat.id; }).length;
+        const f = fieldsOf(cat);
         return '<div class="cat-row">' +
-          '<span class="cat-emoji" style="background:' + hexA(cat.color, 0.15) + '">' + esc(cat.emoji) + '</span>' +
-          '<span class="cat-main"><span class="cat-name">' + esc(cat.name) + '</span><span class="cat-meta">기록 ' + n + '개 · ' + esc(cat.unit) + ' · ' + (LAYOUT_STYLES[cat.layoutStyle || defaultLayoutFor(cat)] || LAYOUT_STYLES.poster).emoji + ' ' + (LAYOUT_STYLES[cat.layoutStyle || defaultLayoutFor(cat)] || LAYOUT_STYLES.poster).label + '</span></span>' +
+          '<span class="cat-badge" style="background:' + hexA(cat.color, 0.1) + '">' + esc(cat.emoji) + '</span>' +
+          '<span class="cat-main">' +
+            '<span class="cat-name">' + esc(cat.name) + '</span>' +
+            '<span class="cat-meta">기록 ' + n + '개 · ' + esc(cat.unit) + ' · ' + esc(statusLabel(cat, 'wish')) + ' / ' + esc(statusLabel(cat, 'doing')) + ' / ' + esc(statusLabel(cat, 'done')) + '</span>' +
+          '</span>' +
           '<button type="button" class="text-btn" data-editcat="' + esc(cat.id) + '">수정</button>' +
         '</div>';
       }).join('') +
       '</div>' +
-      '<p class="hint">카테고리는 이름 · 이모지 · 색 · 기본 분량 단위 · 표시 모양을 바꿀 수 있어요. 기록이 있는 카테고리를 지우면 다른 카테고리로 옮겨져요.</p>' +
+      '<p class="hint">카테고리마다 이름 · 아이콘 · 컬러 · 단위와 상태 용어를 바꿀 수 있어요. 기록이 있는 카테고리를 지우면 다른 카테고리로 옮겨져요.</p>' +
       '</section>' +
-      '<section class="manage-section">' +
-      '<div class="section-head plain"><h3>데이터</h3></div>' +
+      '<section class="m-section">' +
+      '<div class="m-head"><h3>데이터</h3></div>' +
       '<div class="data-list">' +
-        '<div class="data-row"><span class="data-text"><strong>백업 내보내기</strong><span>지금 기록과 카테고리를 JSON 파일로 저장해요.</span></span><button type="button" class="soft-btn small" id="btnExport">내보내기</button></div>' +
-        '<div class="data-row"><span class="data-text"><strong>백업 불러오기</strong><span>JSON 파일로 기록과 카테고리를 되살려요.</span></span><button type="button" class="soft-btn small" id="btnImport">불러오기</button></div>' +
-        (sampleCount ? '<div class="data-row"><span class="data-text"><strong>예시 기록 비우기</strong><span>예시로 꽂아 둔 ' + sampleCount + '개를 지워요.</span></span><button type="button" class="soft-btn small" id="btnClearSamples2">비우기</button></div>' : '') +
-        '<div class="data-row"><span class="data-text"><strong class="danger-text">전체 초기화</strong><span>모든 기록을 지우고 기본 카테고리로 돌려요.</span></span><button type="button" class="soft-btn small danger-btn" id="btnReset">초기화</button></div>' +
+        '<div class="data-row"><span class="data-text"><strong>백업 내보내기</strong><span>지금 기록과 카테고리를 JSON 파일로 저장해요.</span></span><button type="button" class="soft-btn" id="btnExport">내보내기</button></div>' +
+        '<div class="data-row"><span class="data-text"><strong>백업 불러오기</strong><span>JSON 파일로 기록과 카테고리를 되살려요.</span></span><button type="button" class="soft-btn" id="btnImport">불러오기</button></div>' +
+        (sampleCount ? '<div class="data-row"><span class="data-text"><strong>예시 기록 비우기</strong><span>예시로 넣어 둔 ' + sampleCount + '개를 지워요.</span></span><button type="button" class="soft-btn" id="btnClearSamples2">비우기</button></div>' : '') +
+        '<div class="data-row"><span class="data-text"><strong class="text-danger">전체 초기화</strong><span>모든 기록을 지우고 기본 카테고리로 돌려요.</span></span><button type="button" class="soft-btn danger-btn" id="btnReset">초기화</button></div>' +
       '</div>' +
       '<input type="file" id="importFile" accept="application/json,.json" hidden>' +
       '<p class="hint">기록은 로그인 없이 <strong>이 브라우저(기기)</strong>에만 저장돼요. 다른 기기나 브라우저로 옮기려면 백업 내보내기 · 불러오기를 써 주세요.</p>' +
@@ -3083,7 +2128,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     manageBody.innerHTML = html;
 
     $('btnAddCat').addEventListener('click', function () {
-      catDraft = { id: null, emoji: '📌', name: '', color: PALETTE[Math.floor(Math.random() * 5)], unit: '개', layoutStyle: 'poster' };
+      catDraft = {
+        id: null, emoji: '📌', name: '', color: PALETTE[Math.floor(Math.random() * 5)], unit: '개',
+        fields: cloneFields(GEN_FIELDS)
+      };
       manageMode = 'cat';
       renderManage();
     });
@@ -3091,7 +2139,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       btn.addEventListener('click', function () {
         const cat = getCat(btn.getAttribute('data-editcat'));
         if (!cat) return;
-        catDraft = Object.assign({}, cat);
+        catDraft = {
+          id: cat.id, emoji: cat.emoji, name: cat.name, color: cat.color, unit: cat.unit,
+          fields: cloneFields(fieldsOf(cat))
+        };
         manageMode = 'cat';
         renderManage();
       });
@@ -3099,20 +2150,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     $('btnExport').addEventListener('click', exportJSON);
     $('btnImport').addEventListener('click', function () { $('importFile').click(); });
     $('importFile').addEventListener('change', handleImportFile);
-    bindClearSamples($('btnClearSamples2'));
+    const clearBtn = $('btnClearSamples2');
+    if (clearBtn) clearBtn.addEventListener('click', clearSamples);
     $('btnReset').addEventListener('click', resetAll);
   }
 
   function renderManageForm() {
     const isEdit = !!catDraft.id;
-    const presetActive = EMOJI_PRESETS.indexOf(catDraft.emoji) !== -1;
-    if (!catDraft.layoutStyle || !LAYOUT_STYLES[catDraft.layoutStyle]) catDraft.layoutStyle = defaultLayoutFor(catDraft);
+    const sl = catDraft.fields.statusLabels;
     const html =
-      '<button type="button" class="back-btn" id="btnCatBack">← 카테고리 목록으로</button>' +
+      '<button type="button" class="back-btn" id="btnCatBack">← 카테고리 목록</button>' +
       '<div class="field">' +
-        '<div class="field-label">이모지</div>' +
+        '<div class="field-label">아이콘</div>' +
         '<div class="emoji-row">' +
-          '<input class="input emoji-input" id="catEmoji" type="text" maxlength="4" value="' + esc(catDraft.emoji) + '" aria-label="이모지">' +
+          '<input class="input emoji-input" id="catEmoji" type="text" maxlength="4" value="' + esc(catDraft.emoji) + '" aria-label="아이콘">' +
           '<div class="emoji-presets">' + EMOJI_PRESETS.map(function (e) {
             return '<button type="button" class="emoji-btn' + (e === catDraft.emoji ? ' active' : '') + '" data-emoji="' + esc(e) + '">' + e + '</button>';
           }).join('') + '</div>' +
@@ -3123,39 +2174,34 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         '<input class="input" id="catName" type="text" maxlength="14" placeholder="예: 게임, 음악" value="' + esc(catDraft.name) + '" autocomplete="off">' +
       '</div>' +
       '<div class="field">' +
-        '<div class="field-label">색상</div>' +
+        '<div class="field-label">컬러</div>' +
         '<div class="swatches">' + PALETTE.map(function (c) {
-          return '<button type="button" class="swatch' + (c.toLowerCase() === String(catDraft.color).toLowerCase() ? ' active' : '') + '" data-color="' + c + '" style="background:' + c + '" aria-label="색상 ' + c + '"></button>';
-        }).join('') + '</div>' +
+          return '<button type="button" class="swatch' + (c.toLowerCase() === String(catDraft.color).toLowerCase() ? ' active' : '') + '" data-color="' + c + '" style="background:' + c + '" aria-label="컬러 ' + c + '"></button>';
+        }).join('') +
         '<label class="custom-color"><span>직접 고르기</span><input type="color" id="catColor" value="' + esc(catDraft.color) + '"></label>' +
+        '</div>' +
       '</div>' +
       '<div class="field">' +
-        '<label class="field-label" for="catUnit">기본 분량 단위</label>' +
+        '<label class="field-label" for="catUnit">기본 단위</label>' +
         '<select class="select" id="catUnit">' + UNITS.map(function (u) {
           return '<option value="' + u + '"' + (u === catDraft.unit ? ' selected' : '') + '>' + u + '</option>';
         }).join('') + '</select>' +
-        '<p class="hint">이 카테고리로 기록을 추가할 때 기본으로 쓰는 단위예요.</p>' +
+        '<p class="hint">이 카테고리의 분량(쪽수 · 러닝타임 · 회차 · 일정 등)에 쓰는 단위예요.</p>' +
       '</div>' +
       '<div class="field">' +
-        '<div class="field-label">표시 모양</div>' +
-        '<div class="layout-picks" id="catLayoutPicks" role="group" aria-label="표시 모양">' +
-          LAYOUT_KEYS.map(function (k) {
-            const s = LAYOUT_STYLES[k];
-            const active = catDraft.layoutStyle === k;
-            return '<button type="button" class="layout-pick' + (active ? ' active' : '') + '" data-layout="' + k + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
-              '<span class="lp-ico" aria-hidden="true">' + s.emoji + '</span>' +
-              '<span class="lp-name">' + s.label + '</span>' +
-              '<span class="lp-desc">' + s.desc + '</span>' +
-            '</button>';
-          }).join('') +
+        '<div class="field-label">상태 용어</div>' +
+        '<div class="status-inputs">' +
+          '<label><span>시작 전</span><input class="input" id="catStWish" type="text" maxlength="10" value="' + esc(sl.wish) + '" placeholder="하고 싶음"></label>' +
+          '<label><span>진행 중</span><input class="input" id="catStDoing" type="text" maxlength="10" value="' + esc(sl.doing) + '" placeholder="진행 중"></label>' +
+          '<label><span>완료</span><input class="input" id="catStDone" type="text" maxlength="10" value="' + esc(sl.done) + '" placeholder="완료"></label>' +
         '</div>' +
-        '<p class="hint">카테고리를 골랐을 때와 전체 화면의 섹션에서 이 모양으로 진열돼요.</p>' +
+        '<p class="hint">이 카테고리의 상태 버튼과 뱃지에 그대로 쓰여요. 비우면 기본값(하고 싶음 · 진행 중 · 완료)으로 돌아가요.</p>' +
       '</div>' +
       '<div class="form-actions">' +
-        '<button type="button" class="soft-btn" id="btnCatCancel">취소</button>' +
-        '<button type="button" class="key-btn" id="btnCatSave">저장</button>' +
+        '<button type="button" class="btn" id="btnCatCancel">취소</button>' +
+        '<button type="button" class="btn btn-primary" id="btnCatSave">저장</button>' +
       '</div>' +
-      (isEdit ? '<button type="button" class="text-danger cat-delete" id="btnCatDelete">이 카테고리 삭제</button>' : '');
+      (isEdit ? '<button type="button" class="btn btn-danger-ghost cat-delete" id="btnCatDelete">이 카테고리 삭제</button>' : '');
 
     manageBody.innerHTML = html;
 
@@ -3173,9 +2219,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       b.addEventListener('click', function () {
         catDraft.emoji = b.getAttribute('data-emoji');
         emojiInp.value = catDraft.emoji;
-        manageBody.querySelectorAll('.emoji-btn').forEach(function (x) {
-          x.classList.toggle('active', x === b);
-        });
+        manageBody.querySelectorAll('.emoji-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
       });
     });
 
@@ -3196,17 +2240,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     $('catColor').addEventListener('input', function (e) { setColor(e.target.value, true); });
     $('catUnit').addEventListener('change', function (e) { catDraft.unit = e.target.value; });
 
-    manageBody.querySelectorAll('[data-layout]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        catDraft.layoutStyle = b.getAttribute('data-layout');
-        manageBody.querySelectorAll('.layout-pick').forEach(function (x) {
-          const on = x === b;
-          x.classList.toggle('active', on);
-          x.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-      });
-    });
-
     $('btnCatSave').addEventListener('click', saveCategory);
     if (isEdit) $('btnCatDelete').addEventListener('click', deleteCategory);
   }
@@ -3224,32 +2257,35 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       return c.id !== catDraft.id && c.name.toLowerCase() === name.toLowerCase();
     });
     if (dup) { toast('같은 이름의 카테고리가 이미 있어요'); return; }
-    catDraft.name = name;
-    if (!validColor(catDraft.color)) catDraft.color = PALETTE[0];
-    if (UNITS.indexOf(catDraft.unit) === -1) catDraft.unit = '개';
-    if (catDraft.emoji === undefined || catDraft.emoji === '') catDraft.emoji = '📌';
-    if (!LAYOUT_STYLES[catDraft.layoutStyle]) catDraft.layoutStyle = 'poster';
+    const color = validColor(catDraft.color) ? catDraft.color : PALETTE[0];
+    const unit = UNITS.indexOf(catDraft.unit) !== -1 ? catDraft.unit : '개';
+    const emoji = catDraft.emoji || '📌';
+    const fields = cloneFields(catDraft.fields);
+    fields.statusLabels = normalizeFields({
+      statusLabels: {
+        wish: $('catStWish').value,
+        doing: $('catStDoing').value,
+        done: $('catStDone').value
+      }
+    }, GEN_FIELDS).statusLabels;
 
     if (catDraft.id) {
       const idx = state.categories.findIndex(function (c) { return c.id === catDraft.id; });
       if (idx === -1) { toast('카테고리를 찾을 수 없어요'); return; }
       state.categories[idx] = Object.assign({}, state.categories[idx], {
-        name: catDraft.name,
-        emoji: catDraft.emoji,
-        color: catDraft.color,
-        unit: catDraft.unit,
-        layoutStyle: catDraft.layoutStyle
+        name: name, emoji: emoji, color: color, unit: unit, fields: fields
       });
       if (!saveState()) return;
       toast('카테고리를 수정했어요');
     } else {
       state.categories.push({
         id: 'cat_' + uid(),
-        name: catDraft.name,
-        emoji: catDraft.emoji,
-        color: catDraft.color,
-        unit: catDraft.unit,
-        layoutStyle: catDraft.layoutStyle
+        name: name,
+        emoji: emoji,
+        color: color,
+        unit: unit,
+        en: name.toUpperCase().slice(0, 14),
+        fields: fields
       });
       if (!saveState()) return;
       toast('새 카테고리를 만들었어요');
@@ -3282,9 +2318,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       if (!ok) return;
       state.categories = state.categories.filter(function (c) { return c.id !== cat.id; });
       if (count > 0) {
-        state.items.forEach(function (i) {
-          if (i.categoryId === cat.id) i.categoryId = fallback.id;
-        });
+        state.items.forEach(function (i) { if (i.categoryId === cat.id) i.categoryId = fallback.id; });
       }
       if (ui.category === cat.id) ui.category = 'all';
       if (!saveState()) return;
@@ -3294,7 +2328,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     });
   }
 
-  /* ================= Data: export / import / reset ================= */
+  /* ============================================================
+     Data: export / import / reset
+  ============================================================ */
   function exportJSON() {
     const payload = {
       app: 'culture-shelf',
@@ -3331,7 +2367,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       let data = null;
       try { data = JSON.parse(String(reader.result)); } catch (err) { data = null; }
       if (!data || !Array.isArray(data.categories) || !Array.isArray(data.items)) {
-        toast('이 파일은 불러올 수 없어요. Culture Shelf에서 내보낸 JSON인지 확인해 주세요.');
+        toast('이 파일은 불러올 수 없어요. Culture Index에서 내보낸 JSON인지 확인해 주세요.');
         return;
       }
       const cats = data.categories.filter(function (c) { return c && c.id && c.name; });
@@ -3393,15 +2429,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     toast('예시 기록 ' + n + '개를 비웠어요');
   }
 
-  /* ================= Global events ================= */
+  /* ============================================================
+     Global events
+  ============================================================ */
   mainEl.addEventListener('click', function (e) {
     const jumpBtn = e.target.closest('[data-cat-jump]');
     if (jumpBtn) {
       const catId = jumpBtn.getAttribute('data-cat-jump');
       if (!getCat(catId)) return;
       ui.category = catId;
-      renderChips();
-      renderMain();
+      renderAll();
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
       return;
     }
@@ -3411,12 +2448,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     if (addBtn) { openEditor(null, addBtn.getAttribute('data-add') || null); }
   });
 
-  catChips.addEventListener('click', function (e) {
-    const chip = e.target.closest('[data-cat]');
-    if (!chip) return;
-    ui.category = chip.getAttribute('data-cat');
-    renderChips();
-    renderMain();
+  catTabs.addEventListener('click', function (e) {
+    const tab = e.target.closest('[data-cat]');
+    if (!tab) return;
+    ui.category = tab.getAttribute('data-cat');
+    renderAll();
   });
 
   document.querySelectorAll('.vt-btn').forEach(function (btn) {
@@ -3431,8 +2467,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
   yearFilter.addEventListener('change', function () {
     ui.year = yearFilter.value;
-    renderChips();
-    renderMain();
+    renderAll();
   });
 
   let searchTimer = null;
@@ -3441,7 +2476,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     searchClear.hidden = !ui.query;
     clearTimeout(searchTimer);
     searchTimer = setTimeout(function () {
-      renderChips();
+      renderTabs();
       renderYearOptions();
       renderMain();
     }, 90);
@@ -3450,16 +2485,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     ui.query = '';
     searchInput.value = '';
     searchClear.hidden = true;
-    renderChips();
+    renderTabs();
     renderMain();
     searchInput.focus();
   });
 
-  function addFromHeader() {
+  btnAdd.addEventListener('click', function () {
     openEditor(null, ui.category !== 'all' ? ui.category : null);
-  }
-  btnAdd.addEventListener('click', addFromHeader);
-  if (btnAddTop) btnAddTop.addEventListener('click', addFromHeader);
+  });
 
   btnSettings.addEventListener('click', function () {
     manageMode = 'list';
@@ -3470,11 +2503,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
   btnClearSamples.addEventListener('click', clearSamples);
 
-  /* ================= Boot ================= */
+  /* ============================================================
+     Boot
+  ============================================================ */
   state = loadState();
   renderAll();
 
-  // Register service worker for offline / installed app feel
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
