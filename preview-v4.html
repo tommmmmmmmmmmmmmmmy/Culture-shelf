@@ -43,6 +43,13 @@
       }, 250);
     });
   }
+  if (hash.indexOf('bottom') !== -1) {
+    phone.addEventListener('load', function () {
+      setTimeout(function () {
+        try { phone.contentWindow.scrollTo(0, 99999); } catch (e) {}
+      }, 2200);
+    });
+  }
   phone.src = './index.html?v=' + Date.now();
 })();
 </script>
