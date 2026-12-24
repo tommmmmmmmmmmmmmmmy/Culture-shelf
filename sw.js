@@ -1,5 +1,5 @@
 /* 문화 기록 선반 — offline-ready service worker */
-const CACHE = 'culture-shelf-v2';
+const CACHE = 'culture-shelf-v3';
 const CORE = [
   './',
   './index.html',

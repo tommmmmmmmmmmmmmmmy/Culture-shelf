@@ -1,14 +1,14 @@
 {
   "name": "문화 기록 선반",
   "short_name": "문화 선반",
-  "description": "책·영화·드라마·전시·공연을 카테고리별로 꽂아 두는 문화생활 기록장",
+  "description": "책·영화·드라마·전시·공연·여행을 카테고리별로 모아 두는 문화생활 기록장",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FAF9F6",
-  "theme_color": "#FAF9F6",
+  "background_color": "#FAF8F4",
+  "theme_color": "#FAF8F4",
   "lang": "ko",
   "icons": [
     {
