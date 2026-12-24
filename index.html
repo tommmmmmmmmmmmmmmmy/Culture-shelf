@@ -2548,7 +2548,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       '<span class="postcard-main">' +
         '<span class="postcard-kicker">' + kickBits.join('') + '</span>' +
         '<span class="postcard-city">' + esc(it.title) + '</span>' +
-        (vol ? '<span class="postcard-line">' + esc(vol) + (it.rating > 0 ? ' · ★ ' + it.rating.toFixed(1) : '') + '</span>' : '') +
+        (it.rating > 0 ? '<span class="postcard-line">★ ' + it.rating.toFixed(1) + '</span>' : '') +
         (it.memo ? '<span class="postcard-memo">' + esc(it.memo) + '</span>' : '') +
       '</span>' +
       '<span class="postcard-side">' +
